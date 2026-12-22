@@ -311,6 +311,1114 @@
           "id": "xlsx"
         }
       }
+    },
+    {
+      "id": "draft",
+      "name": "Stage a new workbook",
+      "aliases": [
+        "新建并暂存工作簿"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "sheet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 31
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 21
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "type": "string",
+                      "enum": [
+                        "addSheet",
+                        "set",
+                        "append",
+                        "sort",
+                        "trim",
+                        "summary",
+                        "chart"
+                      ]
+                    },
+                    "sheet": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 31
+                    },
+                    "address": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "number",
+                        "money",
+                        "date",
+                        "formula"
+                      ]
+                    },
+                    "range": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 21
+                    },
+                    "column": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "descending": {
+                      "type": "boolean"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "text",
+                                "number",
+                                "money",
+                                "date",
+                                "formula"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": true,
+                          "description": "Include value. Text, formula and ISO date use strings. Number and money use JSON numbers."
+                        },
+                        "minItems": 1,
+                        "maxItems": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 512
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "sheet": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 31
+                          },
+                          "range": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 21
+                          }
+                        },
+                        "required": [
+                          "sheet",
+                          "range"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    },
+                    "date": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "category": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "amount": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "sheet"
+                  ],
+                  "additionalProperties": true,
+                  "description": "Each set must include value as a string for text, formula or ISO date, or a JSON number for number or money. The host rejects every key outside the selected edit."
+                },
+                "minItems": 1,
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "range",
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "sheets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 31
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "sheet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 31
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 21
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "number",
+                        "money",
+                        "date",
+                        "boolean",
+                        "error",
+                        "blank",
+                        "other"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "format": {
+                      "type": "string"
+                    },
+                    "formula": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "literal",
+                        "calculated",
+                        "pending"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "type",
+                    "value",
+                    "format",
+                    "formula",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 2048
+              },
+              "protected": {
+                "type": "boolean"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sheet": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 31
+                    },
+                    "range": {
+                      "type": "string"
+                    },
+                    "op": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sheet",
+                    "range",
+                    "op"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "sheets",
+              "sheet",
+              "range",
+              "cells",
+              "protected",
+              "pending",
+              "changes"
+            ],
+            "additionalProperties": false
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "handle",
+              "kind",
+              "size",
+              "mediaType",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "format",
+        "action": "transform",
+        "version": 1,
+        "profile": {
+          "id": "xlsx"
+        }
+      }
+    },
+    {
+      "id": "edit",
+      "name": "Stage XLSX changes, summaries and charts",
+      "aliases": [
+        "填表、追加、清洗、排序、公式、跨表汇总和图表"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "sheet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 31
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 21
+              },
+              "edits": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "op": {
+                      "type": "string",
+                      "enum": [
+                        "addSheet",
+                        "set",
+                        "append",
+                        "sort",
+                        "trim",
+                        "summary",
+                        "chart"
+                      ]
+                    },
+                    "sheet": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 31
+                    },
+                    "address": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "number",
+                        "money",
+                        "date",
+                        "formula"
+                      ]
+                    },
+                    "range": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 21
+                    },
+                    "column": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "descending": {
+                      "type": "boolean"
+                    },
+                    "rows": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "text",
+                                "number",
+                                "money",
+                                "date",
+                                "formula"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "type"
+                          ],
+                          "additionalProperties": true,
+                          "description": "Include value. Text, formula and ISO date use strings. Number and money use JSON numbers."
+                        },
+                        "minItems": 1,
+                        "maxItems": 128
+                      },
+                      "minItems": 1,
+                      "maxItems": 512
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "sheet": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 31
+                          },
+                          "range": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 21
+                          }
+                        },
+                        "required": [
+                          "sheet",
+                          "range"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 64
+                    },
+                    "date": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "category": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "amount": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 3
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 128
+                    }
+                  },
+                  "required": [
+                    "op",
+                    "sheet"
+                  ],
+                  "additionalProperties": true,
+                  "description": "Each set must include value as a string for text, formula or ISO date, or a JSON number for number or money. The host rejects every key outside the selected edit."
+                },
+                "minItems": 1,
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "sheet",
+              "range",
+              "edits"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "sheets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 31
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "sheet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 31
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 21
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "number",
+                        "money",
+                        "date",
+                        "boolean",
+                        "error",
+                        "blank",
+                        "other"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "format": {
+                      "type": "string"
+                    },
+                    "formula": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "literal",
+                        "calculated",
+                        "pending"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "type",
+                    "value",
+                    "format",
+                    "formula",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 2048
+              },
+              "protected": {
+                "type": "boolean"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sheet": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 31
+                    },
+                    "range": {
+                      "type": "string"
+                    },
+                    "op": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sheet",
+                    "range",
+                    "op"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "sheets",
+              "sheet",
+              "range",
+              "cells",
+              "protected",
+              "pending",
+              "changes"
+            ],
+            "additionalProperties": false
+          },
+          "file": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "handle",
+              "kind",
+              "size",
+              "mediaType",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result",
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "format",
+        "action": "transform",
+        "version": 1,
+        "profile": {
+          "id": "xlsx"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "name": "Save a reviewed XLSX copy",
+      "aliases": [
+        "审批另存工作簿"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "create"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "handle": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "handle",
+              "kind",
+              "size",
+              "mediaType",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "directory",
+          "name",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "create",
+        "version": 1
+      }
+    },
+    {
+      "id": "overwrite",
+      "name": "Replace the selected original after separate approval",
+      "aliases": [
+        "另行审批覆盖原工作簿"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "update"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "staged": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "staged"
+                ]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "digest": {
+                "type": "string",
+                "minLength": 64,
+                "maxLength": 64
+              }
+            },
+            "required": [
+              "name",
+              "handle",
+              "kind",
+              "size",
+              "mediaType",
+              "digest"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "handle",
+          "staged"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "update",
+        "version": 1
+      }
+    },
+    {
+      "id": "receipt",
+      "name": "Reconcile a workbook save by receipt",
+      "aliases": [
+        "核对工作簿写入回执"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "receipt"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "pending",
+                    "unknown"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "receipt"
+        }
+      }
     }
   ]
 }

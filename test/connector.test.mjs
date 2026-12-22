@@ -27,3 +27,15 @@ test('Offline contract cases with the pinned CLI',{skip:!process.env.AIDES_COMPO
   const result=JSON.parse(execFileSync(process.execPath,[process.env.AIDES_COMPONENT_CLI,'test','component','test/fixtures/contracts.json','--json']))
   assert.equal(result.cases,cases.length)
 })
+
+test('Creation, staging, approval and recovery use separate contracts',()=>{
+  const find=id=>api.operations.find(op=>op.id===id)
+  assert.equal(find('draft').input.properties.handle,undefined)
+  assert.ok(find('edit').input.required.includes('handle'))
+  assert.equal(find('edit').input.properties.params.properties.edits.maxItems,128)
+  assert.deepEqual(find('save').input.properties.handle,find('draft').output.properties.file)
+  assert.deepEqual(find('overwrite').input.properties.staged,find('edit').output.properties.file)
+  assert.deepEqual(find('save').effects,['create'])
+  assert.deepEqual(find('overwrite').effects,['update'])
+  assert.equal(find('receipt').execution.profile.id,'receipt')
+})

@@ -23,3 +23,11 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Check the archive, binding, refusal paths and removal in a disposable workspace. Keep workflow pins aligned. Production requires the official signed catalog and release approval. A debug ZIP does not imply publication.
+
+## Create and review a workbook
+
+Grant create on a separate output folder. Ask for a new workbook with April and May expenses grouped by month and category, with a chart. The [synthetic draft](test/fixtures/expenses.json) shows an exact request. For a template, review the sheet and types before staging. Check the changed ranges and pending formulas before approving Save As. Approve replacement only when intended and when the original has a separate update grant. A refused write keeps the source. If a write is uncertain, check its receipt before retrying. Reopen the result to verify it.
+
+The host enforces the allowed keys and types for each edit, including the string or number value that cannot be expressed as a union in v1. Numeric inputs must be within the host's precision. Store long IDs as text. Only SUM and basic arithmetic over numeric cells on the same sheet are calculated locally. Recompute summaries after changing source rows. Unsupported formula caches are invalidated. Protected or complex sheets can be read-only. This component provides structural previews only.
+
+For integration tests set AIDES_OFFICE to the absolute path of the isolated AidesOffice helper and run python3 test/workbook.py. Tests use the standard library, local synthetic bytes and an independent ZIP/XML reader.

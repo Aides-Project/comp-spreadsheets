@@ -250,5 +250,961 @@
         ]
       }
     }
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "draft",
+    "input": {
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "Totals",
+        "range": "A1:B3",
+        "edits": [
+          {
+            "op": "addSheet",
+            "sheet": "April"
+          },
+          {
+            "op": "append",
+            "sheet": "April",
+            "rows": [
+              [
+                {
+                  "type": "date",
+                  "value": "2026-04-11"
+                },
+                {
+                  "type": "text",
+                  "value": "Food"
+                },
+                {
+                  "type": "money",
+                  "value": 1.25
+                }
+              ]
+            ]
+          },
+          {
+            "op": "addSheet",
+            "sheet": "May"
+          },
+          {
+            "op": "append",
+            "sheet": "May",
+            "rows": [
+              [
+                {
+                  "type": "date",
+                  "value": "2026-05-11"
+                },
+                {
+                  "type": "text",
+                  "value": "Food"
+                },
+                {
+                  "type": "money",
+                  "value": 2.25
+                }
+              ]
+            ]
+          },
+          {
+            "op": "summary",
+            "sheet": "Totals",
+            "sources": [
+              {
+                "sheet": "April",
+                "range": "A1:C1"
+              },
+              {
+                "sheet": "May",
+                "range": "A1:C1"
+              }
+            ],
+            "date": "A",
+            "category": "B",
+            "amount": "C"
+          },
+          {
+            "op": "chart",
+            "sheet": "Totals",
+            "range": "A2:B3",
+            "title": "Expenses"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "draft",
+    "input": {
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "Totals",
+        "range": "A1:B3",
+        "edits": [
+          {
+            "op": "addSheet",
+            "sheet": "April"
+          },
+          {
+            "op": "append",
+            "sheet": "April",
+            "rows": [
+              [
+                {
+                  "type": "date",
+                  "value": "2026-04-11"
+                },
+                {
+                  "type": "text",
+                  "value": "Food"
+                },
+                {
+                  "type": "money",
+                  "value": 1.25
+                }
+              ]
+            ]
+          },
+          {
+            "op": "addSheet",
+            "sheet": "May"
+          },
+          {
+            "op": "append",
+            "sheet": "May",
+            "rows": [
+              [
+                {
+                  "type": "date",
+                  "value": "2026-05-11"
+                },
+                {
+                  "type": "text",
+                  "value": "Food"
+                },
+                {
+                  "type": "money",
+                  "value": 2.25
+                }
+              ]
+            ]
+          },
+          {
+            "op": "summary",
+            "sheet": "Totals",
+            "sources": [
+              {
+                "sheet": "April",
+                "range": "A1:C1"
+              },
+              {
+                "sheet": "May",
+                "range": "A1:C1"
+              }
+            ],
+            "date": "A",
+            "category": "B",
+            "amount": "C"
+          },
+          {
+            "op": "chart",
+            "sheet": "Totals",
+            "range": "A2:B3",
+            "title": "Expenses"
+          }
+        ]
+      },
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "edit",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A1",
+            "type": "number",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A2",
+            "type": "number",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A3",
+            "type": "formula",
+            "value": "SUM(A1:A2)"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "edit",
+    "input": {
+      "handle": "",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A1",
+            "type": "number",
+            "value": 2
+          },
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A2",
+            "type": "number",
+            "value": 3
+          },
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A3",
+            "type": "formula",
+            "value": "SUM(A1:A2)"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "edit",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": []
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "edit",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "delete",
+            "sheet": "May"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "edit",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "type": "macro"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "edit",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          },
+          {
+            "op": "trim",
+            "sheet": "May"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "save",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.xlsx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.xlsx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A",
+      "items": [
+        {
+          "index": 0,
+          "name": "Copy.xlsx",
+          "status": "ok",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "save",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.xlsx",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "save",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.xlsx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.xlsx",
+        "size": 3012,
+        "kind": "external",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "save",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Copy.xlsx",
+      "handle": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.xlsx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "overwrite",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "staged": {
+        "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Copy.xlsx",
+        "size": 3012,
+        "kind": "staged",
+        "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      }
+    },
+    "caller": "agent",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "overwrite",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "staged": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "receipt",
+    "input": {
+      "receipt": "F7805D07-DB7B-4DE1-9B98-394712F2705A"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "receipt",
+    "input": {
+      "receipt": "bad"
+    },
+    "caller": "agent",
+    "expect": "deny"
   }
 ]
