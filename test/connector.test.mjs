@@ -39,3 +39,19 @@ test('Creation, staging, approval and recovery use separate contracts',()=>{
   assert.deepEqual(find('overwrite').effects,['update'])
   assert.equal(find('receipt').execution.profile.id,'receipt')
 })
+
+test('Mixed batches defer the value union to the XLSX handler, without accepting unknown envelope fields',()=>{
+  for (const id of ['edit','draft']) {
+    const {input}=api.operations.find(op=>op.id===id)
+    const params=input.properties.params
+    assert.equal(input.additionalProperties,false)
+    assert.equal(params.additionalProperties,false)
+    const entries=params.properties.edits
+    assert.equal(entries.items.type,'object')
+    // Swift rejects keys outside properties even with additionalProperties=true.
+    // A partial list here would reject every set.value from the mixed batch.
+    assert.equal(entries.items.properties,undefined)
+    assert.equal(entries.items.additionalProperties,true)
+    assert.match(entries.items.description,/value/)
+  }
+})
