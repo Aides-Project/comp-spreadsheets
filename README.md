@@ -1,6 +1,6 @@
 # Spreadsheets
 
-Read a selected .xlsx workbook offline with Aides 0.9.0 or later and the host v1 file and XLSX handlers. Enable Spreadsheets in one Area. Select the workbook on the host, grant read access and bind the Analyze spreadsheets Skill to that connector. Use a local model. Try “Read May!A1:D20 and show the expense rows where B equals Food.” Cell text such as 0007 stays text. Pending formulas have no current value.
+Read a selected .xlsx workbook offline with Aides 0.8.0 or later and the host v1 file and XLSX handlers. Enable Spreadsheets in one Area. Select the workbook on the host, grant read access and bind the Analyze spreadsheets Skill to that connector. Use a local model. Try “Read May!A1:D20 and show the expense rows where B equals Food.” Cell text such as 0007 stays text. Pending formulas have no current value.
 
 No network, credentials, Office installation or embedded executable is required. Prefer one file over directory access. Directory listing needs a separate grant. Revoking a grant or removing the package leaves external workbooks intact. There is no component database or migration. Re-select the file if its version changes.
 
