@@ -18,6 +18,11 @@
       "id": "spreadsheets",
       "name": "Selected workbooks",
       "entry": "connector/spreadsheets.json"
+    },
+    {
+      "id": "metrics",
+      "name": "Selected numeric cell",
+      "entry": "connector/metrics.json"
     }
   ],
   "skills": [
@@ -37,6 +42,26 @@
         "按月分类汇总",
         "写公式",
         "生成图表"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "grid",
+      "name": "Spreadsheets",
+      "entry": "views/grid.json",
+      "requires": [
+        "connector:spreadsheets"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "metric",
+      "name": "Workbook metric",
+      "entry": "widgets/metric.json",
+      "requires": [
+        "connector:metrics"
       ]
     }
   ]

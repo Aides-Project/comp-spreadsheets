@@ -1206,5 +1206,300 @@
     },
     "caller": "agent",
     "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "cells",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "range": "A1:D8",
+        "itemsKey": "cells"
+      }
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "cells",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "range": "A1:D8",
+        "itemsKey": "cells"
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "cells",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "range": "A1",
+        "itemsKey": "sheets"
+      }
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "stage",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A3",
+            "type": "formula",
+            "value": "SUM(A1:A2)"
+          }
+        ]
+      }
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "stage",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A3",
+            "type": "formula",
+            "value": "SUM(A1:A2)"
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "stage",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A1",
+            "type": "number",
+            "value": 2
+          }
+        ]
+      }
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "numeric",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A1",
+            "type": "number",
+            "value": 2
+          }
+        ]
+      }
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "numeric",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A1",
+            "type": "number",
+            "value": 2
+          }
+        ]
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "numeric",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Copy.xlsx",
+      "params": {
+        "sheet": "May",
+        "range": "A1:A3",
+        "edits": [
+          {
+            "op": "set",
+            "sheet": "May",
+            "address": "A3",
+            "type": "formula",
+            "value": "SUM(A1:A2)"
+          }
+        ]
+      }
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "value": "9",
+      "status": "calculated",
+      "result": {
+        "value": "9",
+        "status": "calculated"
+      }
+    }
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      },
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": false
+      }
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true,
+        "range": "A2"
+      }
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "metrics",
+    "operation": "metric",
+    "input": {
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "value": "9",
+      "status": "calculated",
+      "result": {
+        "value": "9",
+        "status": "calculated",
+        "formula": "SUM(A1:A2)"
+      }
+    }
   }
 ]

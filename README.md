@@ -31,3 +31,16 @@ Grant create on a separate output folder. Ask for a new workbook with April and 
 The host enforces the allowed keys and types for each edit, including the string or number value that cannot be expressed as a union in v1. Numeric inputs must be within the host's precision. Store long IDs as text. Only SUM and basic arithmetic over numeric cells on the same sheet are calculated locally. Recompute summaries after changing source rows. Unsupported formula caches are invalidated. Protected or complex sheets can be read-only. This component provides structural previews only.
 
 For integration tests set AIDES_OFFICE to the absolute path of the isolated AidesOffice helper and run python3 test/workbook.py. Tests use the standard library, local synthetic bytes and an independent ZIP/XML reader.
+
+## Native grid and metric
+
+Bind the grid to Selected workbooks. Choose an XLSX, inspect the first sheet and list sheet names. Enter an exact name and an uppercase range. Read A1:D10, then A11:D20 to page. Keep each page below 500 populated cells. The page shows types, formats and formulas. Review row numbers before trimming or sorting. A filter only affects reads. For grouped totals select two non-overlapping data ranges without headers. Preview the groups before entering the chart range. For each edit the host stages a fresh copy from the original. Save and reopen before starting another edit. Chat can stage several edits together.
+
+Bind the optional metric Widget separately to Selected numeric cell. Grant a single workbook, sheet and numeric cell through the host. A compatible host returns a value and calculation status only. When unavailable or revoked, leave it unbound. Reselect the saved copy to see its new value. No scheduled tasks are installed.
+
+Presentation 4 uses English by default. Add translations in component/locales. Check both pages with the synthetic fixture and a disposable debug AidesDesktop. Repeat for empty, error and denied states and both en and zh-Hans.
+
+~~~sh
+"$AIDES_DESKTOP" --component-preview "$PWD/component/views/grid.json" --state normal --component-language en --fixture "$PWD/test/fixtures/preview.json"
+"$AIDES_DESKTOP" --component-preview "$PWD/component/widgets/metric.json" --state normal --component-language zh-Hans --fixture "$PWD/test/fixtures/preview.json"
+~~~

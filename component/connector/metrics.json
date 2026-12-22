@@ -1,0 +1,102 @@
+{
+  "resources": [
+    {
+      "id": "source",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "metric",
+      "name": "Read the authorized numeric cell",
+      "aliases": [
+        "查看另授的单元格指标"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "format",
+        "action": "inspect",
+        "version": 1,
+        "profile": {
+          "id": "xlsx"
+        }
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "params": {
+            "type": "object",
+            "properties": {
+              "metric": {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              }
+            },
+            "required": [
+              "metric"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "literal",
+                  "calculated",
+                  "pending"
+                ]
+              }
+            },
+            "required": [
+              "value",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          "value": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "literal",
+              "calculated",
+              "pending"
+            ]
+          }
+        },
+        "required": [
+          "result",
+          "value",
+          "status"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

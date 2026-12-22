@@ -1,0 +1,49 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.metric.name",
+  "accessibility": "@l10n:widget.access",
+  "emptyState": "@l10n:widget.empty",
+  "errorState": "@l10n:widget.error",
+  "dataSources": [
+    {
+      "id": "metric",
+      "operation": "metric",
+      "input": {
+        "params": {
+          "metric": true
+        }
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "stat",
+      "title": "@l10n:widget.value",
+      "source": "metric",
+      "fields": [
+        "value"
+      ],
+      "columns": {
+        "value": {
+          "label": "@l10n:column.value"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "metric",
+      "fields": [
+        "status"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:column.status"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:note.pending"
+    }
+  ]
+}

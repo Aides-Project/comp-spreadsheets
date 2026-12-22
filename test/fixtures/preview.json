@@ -1,0 +1,11 @@
+{
+  "files": {"items":[{"name":"Summary.xlsx","handle":"chosen"}]},
+  "first": {"items":[
+    {"address":"A1","type":"number","value":"2","format":"General","formula":"","status":"literal"},
+    {"address":"A2","type":"number","value":"7","format":"General","formula":"","status":"literal"},
+    {"address":"A3","type":"number","value":"9","format":"General","formula":"SUM(A1:A2)","status":"calculated"},
+    {"address":"B1","type":"text","value":"0007","format":"General","formula":"","status":"literal"},
+    {"address":"C1","type":"date","value":"2026-04-01","format":"yyyy-mm-dd","formula":"","status":"literal"}
+  ]},
+  "metric":{"value":"9","status":"calculated","result":{"value":"9","status":"calculated"}}
+}
