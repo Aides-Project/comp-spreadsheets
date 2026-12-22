@@ -1,0 +1,29 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import api from '../component/connector/spreadsheets.json' with {type:'json'}
+import cases from './fixtures/contracts.json' with {type:'json'}
+
+test('No network, scripts, indirect file reads or background work',()=>{
+  for(const op of api.operations){
+    assert.deepEqual(op.resources,['source'])
+    assert.equal(op.execution.adapter,'host')
+    assert.ok(op.availability.every(x=>['agent','view'].includes(x)))
+    if(op.execution.capability==='format'){
+      assert.equal(op.execution.profile.id,'xlsx')
+      assert.deepEqual(op.effects,['read'])
+    } else assert.equal(op.execution.capability,'file')
+  }
+})
+test('Range reads preserve types, addresses and recalculation status',()=>{
+  const inspect=api.operations.find(op=>op.id==='inspect')
+  const row=inspect.output.properties.result.properties.cells
+  assert.equal(row.maxItems,2048)
+  assert.deepEqual(row.items.required,['address','type','value','format','formula','status'])
+  assert.equal(inspect.input.properties.params.additionalProperties,false)
+  assert.deepEqual(row.items.properties.status.enum,['literal','calculated','pending'])
+})
+test('Offline contract cases with the pinned CLI',{skip:!process.env.AIDES_COMPONENT_CLI},()=>{
+  const result=JSON.parse(execFileSync(process.execPath,[process.env.AIDES_COMPONENT_CLI,'test','component','test/fixtures/contracts.json','--json']))
+  assert.equal(result.cases,cases.length)
+})

@@ -1,0 +1,254 @@
+[
+  {
+    "connector": "spreadsheets",
+    "operation": "files",
+    "input": {},
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "items": [],
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "offset": 0,
+      "more": false
+    }
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "files",
+    "input": {
+      "limit": 201
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      }
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "result": {
+        "sheets": [
+          "May"
+        ],
+        "sheet": "May",
+        "range": "A1:D20",
+        "protected": false,
+        "pending": 0,
+        "changes": [],
+        "cells": [
+          {
+            "address": "A1",
+            "type": "text",
+            "value": "0002",
+            "format": "General",
+            "formula": "",
+            "status": "literal"
+          },
+          {
+            "address": "B1",
+            "type": "text",
+            "value": "Food",
+            "format": "General",
+            "formula": "",
+            "status": "literal"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "range": "A1"
+      }
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      }
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      }
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      }
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      },
+      "path": "/tmp/test.xlsx"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "A1",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        },
+        "edits": []
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B"
+        }
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "metric": true
+      }
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "May",
+        "range": "A1:D20",
+        "filter": {
+          "column": "B",
+          "equals": "Food"
+        }
+      }
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "result": {
+        "sheets": [
+          "May"
+        ],
+        "sheet": "May",
+        "range": "A1:D20",
+        "protected": false,
+        "pending": 0,
+        "changes": [],
+        "cells": [
+          {
+            "address": "A1",
+            "type": "text",
+            "value": "0002",
+            "format": "General",
+            "formula": "",
+            "status": "cached"
+          }
+        ]
+      }
+    }
+  }
+]

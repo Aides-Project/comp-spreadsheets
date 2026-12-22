@@ -1,0 +1,316 @@
+{
+  "resources": [
+    {
+      "id": "source",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "files",
+      "name": "List selected files and output folder",
+      "aliases": [
+        "列出已选文件和输出目录"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "name",
+                "handle",
+                "kind",
+                "size",
+                "mediaType"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "list",
+        "version": 1
+      }
+    },
+    {
+      "id": "inspect",
+      "name": "Read typed cells, formulas and styles or filter rows",
+      "aliases": [
+        "读取工作表区域、公式与格式或筛选行"
+      ],
+      "resources": [
+        "source"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "params": {
+            "type": "object",
+            "properties": {
+              "sheet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 31
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 21
+              },
+              "filter": {
+                "type": "object",
+                "properties": {
+                  "column": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 3
+                  },
+                  "equals": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "column",
+                  "equals"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "range"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "handle",
+          "params"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "sheets": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 31
+                },
+                "minItems": 1,
+                "maxItems": 64
+              },
+              "sheet": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 31
+              },
+              "range": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 21
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "address": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 10
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "text",
+                        "number",
+                        "money",
+                        "date",
+                        "boolean",
+                        "error",
+                        "blank",
+                        "other"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "format": {
+                      "type": "string"
+                    },
+                    "formula": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "literal",
+                        "calculated",
+                        "pending"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "address",
+                    "type",
+                    "value",
+                    "format",
+                    "formula",
+                    "status"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 2048
+              },
+              "protected": {
+                "type": "boolean"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sheet": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 31
+                    },
+                    "range": {
+                      "type": "string"
+                    },
+                    "op": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sheet",
+                    "range",
+                    "op"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "sheets",
+              "sheet",
+              "range",
+              "cells",
+              "protected",
+              "pending",
+              "changes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "capability": "format",
+        "action": "inspect",
+        "version": 1,
+        "profile": {
+          "id": "xlsx"
+        }
+      }
+    }
+  ]
+}

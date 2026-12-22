@@ -1,12 +1,16 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "spreadsheets",
+  "name": "Spreadsheets",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.9.0",
+  "description": "Read typed ranges and filter rows in selected Excel workbooks offline.",
   "license": "MIT",
+  "keywords": ["XLSX", "Excel", "spreadsheet", "工作簿", "电子表格"],
+  "connectors": [
+    {"id":"spreadsheets","name":"Selected workbooks","entry":"connector/spreadsheets.json"}
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {"id":"analyze","name":"Analyze spreadsheets","entry":"skills/analyze/SKILL.md","requires":["connector:spreadsheets"],"aliases":["分析表格","筛选行","读取单元格"]}
   ]
 }
