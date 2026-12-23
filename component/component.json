@@ -73,6 +73,14 @@
       "requires": [
         "connector:spreadsheets"
       ]
+    },
+    {
+      "id": "numbers",
+      "name": "Numbers",
+      "entry": "views/numbers.json",
+      "requires": [
+        "connector:numbers"
+      ]
     }
   ],
   "widgets": [

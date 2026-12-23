@@ -1,0 +1,1405 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.numbers.name",
+  "accessibility": "@l10n:numbers.access",
+  "emptyState": "@l10n:numbers.empty",
+  "errorState": "@l10n:numbers.error",
+  "state": {
+    "newName": "Budget.numbers",
+    "templateOffset": 0,
+    "template": "",
+    "copyName": "Copy.numbers",
+    "exportFormat": "xlsx",
+    "exportName": "Workbook.xlsx",
+    "exportBook": false,
+    "sheet": "",
+    "table": "",
+    "title": "",
+    "rows": 5,
+    "columns": 3,
+    "structure": false,
+    "index": 2,
+    "mode": "before",
+    "linesEdit": false,
+    "range": "A1",
+    "kind": "text",
+    "lines": "",
+    "typing": false,
+    "address": "",
+    "expression": "",
+    "calculate": false,
+    "format": "automatic",
+    "style": false,
+    "column": 2,
+    "ascending": true,
+    "order": false,
+    "csvName": "Range.csv",
+    "csv": false,
+    "showTables": false
+  },
+  "actions": [
+    {
+      "id": "templates",
+      "name": "@l10n:numbers.action.templates",
+      "operation": "templates",
+      "input": {
+        "offset": "$state.templateOffset"
+      }
+    },
+    {
+      "id": "create",
+      "name": "@l10n:numbers.action.create",
+      "operation": "create",
+      "input": {
+        "name": "$state.newName",
+        "template": "$state.template"
+      }
+    },
+    {
+      "id": "inspect",
+      "name": "@l10n:numbers.action.inspect",
+      "operation": "inspect",
+      "input": {}
+    },
+    {
+      "id": "open",
+      "name": "@l10n:numbers.action.open",
+      "operation": "open",
+      "input": {
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "savecopy",
+      "name": "@l10n:numbers.action.savecopy",
+      "operation": "savecopy",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName"
+      }
+    },
+    {
+      "id": "checkbook",
+      "name": "@l10n:numbers.action.checkbook",
+      "operation": "inspect",
+      "input": {}
+    },
+    {
+      "id": "exportbook",
+      "name": "@l10n:numbers.action.exportbook",
+      "operation": "export",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.exportName",
+        "format": "$state.exportFormat"
+      }
+    },
+    {
+      "id": "addsheet",
+      "name": "@l10n:numbers.action.addsheet",
+      "operation": "sheet",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "mode": "add",
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "renamesheet",
+      "name": "@l10n:numbers.action.renamesheet",
+      "operation": "sheet",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$state.sheet",
+        "mode": "rename",
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "selectsheet",
+      "name": "@l10n:numbers.action.selectsheet",
+      "operation": "sheet",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$state.sheet",
+        "mode": "select"
+      }
+    },
+    {
+      "id": "addtable",
+      "name": "@l10n:numbers.action.addtable",
+      "operation": "table",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$state.sheet",
+        "mode": "add",
+        "title": "$state.title",
+        "rows": "$state.rows",
+        "columns": "$state.columns"
+      }
+    },
+    {
+      "id": "renametable",
+      "name": "@l10n:numbers.action.renametable",
+      "operation": "table",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$state.sheet",
+        "table": "$state.table",
+        "mode": "rename",
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "rows",
+      "name": "@l10n:numbers.action.rows",
+      "operation": "rows",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$state.sheet",
+        "table": "$state.table",
+        "index": "$state.index",
+        "mode": "$state.mode"
+      }
+    },
+    {
+      "id": "columns",
+      "name": "@l10n:numbers.action.columns",
+      "operation": "columns",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$state.sheet",
+        "table": "$state.table",
+        "index": "$state.index",
+        "mode": "$state.mode"
+      }
+    },
+    {
+      "id": "cells",
+      "name": "@l10n:numbers.action.cells",
+      "operation": "cells",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$result.sheet",
+        "table": "$result.table",
+        "range": "$result.range",
+        "kind": "$state.kind",
+        "lines": "$state.lines"
+      }
+    },
+    {
+      "id": "formula",
+      "name": "@l10n:numbers.action.formula",
+      "operation": "formula",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$result.sheet",
+        "table": "$result.table",
+        "range": "$result.range",
+        "address": "$state.address",
+        "expression": "$state.expression"
+      }
+    },
+    {
+      "id": "format",
+      "name": "@l10n:numbers.action.format",
+      "operation": "format",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$result.sheet",
+        "table": "$result.table",
+        "range": "$result.range",
+        "format": "$state.format"
+      }
+    },
+    {
+      "id": "sort",
+      "name": "@l10n:numbers.action.sort",
+      "operation": "sort",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.copyName",
+        "sheet": "$result.sheet",
+        "table": "$result.table",
+        "range": "$result.range",
+        "column": "$state.column",
+        "ascending": "$state.ascending"
+      }
+    },
+    {
+      "id": "exportcsv",
+      "name": "@l10n:numbers.action.exportcsv",
+      "operation": "export",
+      "input": {
+        "version": "$result.version",
+        "name": "$state.csvName",
+        "sheet": "$result.sheet",
+        "table": "$result.table",
+        "range": "$result.range",
+        "format": "csv"
+      }
+    },
+    {
+      "id": "structurecheck",
+      "name": "@l10n:numbers.action.structurecheck",
+      "operation": "inspect",
+      "input": {}
+    },
+    {
+      "id": "range",
+      "name": "@l10n:numbers.action.range",
+      "operation": "inspect",
+      "input": {
+        "sheet": "$state.sheet",
+        "table": "$state.table",
+        "range": "$state.range"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:numbers.source"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:numbers.group.new",
+      "children": [
+        {
+          "type": "input",
+          "id": "newName",
+          "title": "@l10n:numbers.field.newName",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:numbers.note.blank"
+        },
+        {
+          "type": "number",
+          "id": "templateOffset",
+          "title": "@l10n:numbers.field.templateOffset",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.templates",
+          "action": "templates"
+        },
+        {
+          "type": "result",
+          "action": "templates",
+          "fields": [
+            "name",
+            "id"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "id": {
+              "label": "@l10n:numbers.column.id"
+            }
+          },
+          "title": "@l10n:numbers.templates"
+        },
+        {
+          "type": "input",
+          "id": "template",
+          "title": "@l10n:numbers.field.template",
+          "required": false
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.create",
+          "action": "create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "title": "@l10n:numbers.group.book",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:numbers.note.copy"
+        },
+        {
+          "type": "input",
+          "id": "copyName",
+          "title": "@l10n:numbers.field.copyName",
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:numbers.note.review"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.inspect",
+          "action": "inspect"
+        },
+        {
+          "type": "result",
+          "action": "inspect",
+          "fields": [
+            "sheet",
+            "table",
+            "rows",
+            "columns",
+            "headerRows",
+            "footerRows",
+            "headerColumns",
+            "filtered"
+          ],
+          "columns": {
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "rows": {
+              "label": "@l10n:numbers.column.rows"
+            },
+            "columns": {
+              "label": "@l10n:numbers.column.columns"
+            },
+            "headerRows": {
+              "label": "@l10n:numbers.column.headerRows"
+            },
+            "footerRows": {
+              "label": "@l10n:numbers.column.footerRows"
+            },
+            "headerColumns": {
+              "label": "@l10n:numbers.column.headerColumns"
+            },
+            "filtered": {
+              "label": "@l10n:numbers.column.filtered"
+            }
+          },
+          "itemsKey": "catalog"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.open",
+          "action": "open"
+        },
+        {
+          "type": "result",
+          "action": "open",
+          "fields": [
+            "opened"
+          ],
+          "columns": {
+            "opened": {
+              "label": "@l10n:numbers.column.opened"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.savecopy",
+          "action": "savecopy"
+        },
+        {
+          "type": "result",
+          "action": "savecopy",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved"
+        },
+        {
+          "type": "toggle",
+          "id": "exportBook",
+          "title": "@l10n:numbers.field.exportBook",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "exportBook",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.formats"
+            },
+            {
+              "type": "picker",
+              "id": "exportFormat",
+              "title": "@l10n:numbers.field.exportFormat",
+              "required": true,
+              "options": [
+                "xlsx",
+                "pdf"
+              ],
+              "optionLabels": [
+                "@l10n:numbers.option.exportFormat.xlsx",
+                "@l10n:numbers.option.exportFormat.pdf"
+              ]
+            },
+            {
+              "type": "input",
+              "id": "exportName",
+              "title": "@l10n:numbers.field.exportName",
+              "required": true
+            },
+            {
+              "type": "button",
+              "title": "@l10n:numbers.action.checkbook",
+              "action": "checkbook"
+            },
+            {
+              "type": "result",
+              "action": "checkbook",
+              "fields": [
+                "sheet",
+                "table",
+                "rows",
+                "columns",
+                "headerRows",
+                "footerRows",
+                "headerColumns",
+                "filtered"
+              ],
+              "columns": {
+                "sheet": {
+                  "label": "@l10n:numbers.column.sheet"
+                },
+                "table": {
+                  "label": "@l10n:numbers.column.table"
+                },
+                "rows": {
+                  "label": "@l10n:numbers.column.rows"
+                },
+                "columns": {
+                  "label": "@l10n:numbers.column.columns"
+                },
+                "headerRows": {
+                  "label": "@l10n:numbers.column.headerRows"
+                },
+                "footerRows": {
+                  "label": "@l10n:numbers.column.footerRows"
+                },
+                "headerColumns": {
+                  "label": "@l10n:numbers.column.headerColumns"
+                },
+                "filtered": {
+                  "label": "@l10n:numbers.column.filtered"
+                }
+              },
+              "itemsKey": "catalog"
+            },
+            {
+              "type": "button",
+              "title": "@l10n:numbers.action.exportbook",
+              "action": "exportbook"
+            },
+            {
+              "type": "result",
+              "action": "exportbook",
+              "fields": [
+                "name",
+                "verified"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:numbers.column.name"
+                },
+                "verified": {
+                  "label": "@l10n:numbers.column.verified"
+                }
+              },
+              "title": "@l10n:numbers.saved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "showTables",
+      "title": "@l10n:numbers.field.showTables",
+      "required": false
+    },
+    {
+      "type": "form",
+      "title": "@l10n:numbers.group.selection",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:numbers.note.exact"
+        },
+        {
+          "type": "input",
+          "id": "sheet",
+          "title": "@l10n:numbers.field.sheet",
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "table",
+          "title": "@l10n:numbers.field.table",
+          "required": true
+        },
+        {
+          "type": "toggle",
+          "id": "structure",
+          "title": "@l10n:numbers.field.structure",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "structure",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.structure"
+            },
+            {
+              "type": "input",
+              "id": "title",
+              "title": "@l10n:numbers.field.title",
+              "required": true
+            },
+            {
+              "type": "number",
+              "id": "rows",
+              "title": "@l10n:numbers.field.rows",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "number",
+              "id": "columns",
+              "title": "@l10n:numbers.field.columns",
+              "required": true,
+              "integer": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "linesEdit",
+          "title": "@l10n:numbers.field.linesEdit",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "linesEdit",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.index"
+            },
+            {
+              "type": "number",
+              "id": "index",
+              "title": "@l10n:numbers.field.index",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "picker",
+              "id": "mode",
+              "title": "@l10n:numbers.field.mode",
+              "required": true,
+              "options": [
+                "before",
+                "after",
+                "remove"
+              ],
+              "optionLabels": [
+                "@l10n:numbers.option.mode.before",
+                "@l10n:numbers.option.mode.after",
+                "@l10n:numbers.option.mode.remove"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.structurecheck",
+          "action": "structurecheck"
+        },
+        {
+          "type": "result",
+          "action": "structurecheck",
+          "fields": [
+            "sheet",
+            "table",
+            "rows",
+            "columns",
+            "headerRows",
+            "footerRows",
+            "headerColumns",
+            "filtered"
+          ],
+          "columns": {
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "rows": {
+              "label": "@l10n:numbers.column.rows"
+            },
+            "columns": {
+              "label": "@l10n:numbers.column.columns"
+            },
+            "headerRows": {
+              "label": "@l10n:numbers.column.headerRows"
+            },
+            "footerRows": {
+              "label": "@l10n:numbers.column.footerRows"
+            },
+            "headerColumns": {
+              "label": "@l10n:numbers.column.headerColumns"
+            },
+            "filtered": {
+              "label": "@l10n:numbers.column.filtered"
+            }
+          },
+          "itemsKey": "catalog"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.addsheet",
+          "action": "addsheet",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "result",
+          "action": "addsheet",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.renamesheet",
+          "action": "renamesheet",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "result",
+          "action": "renamesheet",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.selectsheet",
+          "action": "selectsheet",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "result",
+          "action": "selectsheet",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.addtable",
+          "action": "addtable",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "result",
+          "action": "addtable",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.renametable",
+          "action": "renametable",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "result",
+          "action": "renametable",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "structure"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.rows",
+          "action": "rows",
+          "visibleWhen": "linesEdit"
+        },
+        {
+          "type": "result",
+          "action": "rows",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "linesEdit"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.columns",
+          "action": "columns",
+          "visibleWhen": "linesEdit"
+        },
+        {
+          "type": "result",
+          "action": "columns",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "linesEdit"
+        }
+      ],
+      "visibleWhen": "showTables"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:numbers.group.cells",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:numbers.note.range"
+        },
+        {
+          "type": "input",
+          "id": "range",
+          "title": "@l10n:numbers.field.range",
+          "required": true
+        },
+        {
+          "type": "toggle",
+          "id": "typing",
+          "title": "@l10n:numbers.field.typing",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "typing",
+          "children": [
+            {
+              "type": "picker",
+              "id": "kind",
+              "title": "@l10n:numbers.field.kind",
+              "required": true,
+              "options": [
+                "text",
+                "number",
+                "date",
+                "boolean"
+              ],
+              "optionLabels": [
+                "@l10n:numbers.option.kind.text",
+                "@l10n:numbers.option.kind.number",
+                "@l10n:numbers.option.kind.date",
+                "@l10n:numbers.option.kind.boolean"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.values"
+            },
+            {
+              "type": "multiline",
+              "id": "lines",
+              "title": "@l10n:numbers.field.lines",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "calculate",
+          "title": "@l10n:numbers.field.calculate",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "calculate",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.formula"
+            },
+            {
+              "type": "input",
+              "id": "address",
+              "title": "@l10n:numbers.field.address",
+              "required": true
+            },
+            {
+              "type": "input",
+              "id": "expression",
+              "title": "@l10n:numbers.field.expression",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "style",
+          "title": "@l10n:numbers.field.style",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "style",
+          "children": [
+            {
+              "type": "picker",
+              "id": "format",
+              "title": "@l10n:numbers.field.format",
+              "required": true,
+              "options": [
+                "automatic",
+                "number",
+                "currency",
+                "text",
+                "percent",
+                "date",
+                "checkbox",
+                "scientific"
+              ],
+              "optionLabels": [
+                "@l10n:numbers.option.format.automatic",
+                "@l10n:numbers.option.format.number",
+                "@l10n:numbers.option.format.currency",
+                "@l10n:numbers.option.format.text",
+                "@l10n:numbers.option.format.percent",
+                "@l10n:numbers.option.format.date",
+                "@l10n:numbers.option.format.checkbox",
+                "@l10n:numbers.option.format.scientific"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "order",
+          "title": "@l10n:numbers.field.order",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "order",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.sort"
+            },
+            {
+              "type": "number",
+              "id": "column",
+              "title": "@l10n:numbers.field.column",
+              "required": true,
+              "integer": true
+            },
+            {
+              "type": "toggle",
+              "id": "ascending",
+              "title": "@l10n:numbers.field.ascending",
+              "required": false
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "csv",
+          "title": "@l10n:numbers.field.csv",
+          "required": false
+        },
+        {
+          "type": "form",
+          "visibleWhen": "csv",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:numbers.note.csv"
+            },
+            {
+              "type": "input",
+              "id": "csvName",
+              "title": "@l10n:numbers.field.csvName",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.range",
+          "action": "range"
+        },
+        {
+          "type": "result",
+          "action": "range",
+          "fields": [
+            "sheet",
+            "table",
+            "range"
+          ],
+          "columns": {
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "range": {
+              "label": "@l10n:numbers.column.range"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "range",
+          "fields": [
+            "address",
+            "kind",
+            "value",
+            "formula",
+            "display"
+          ],
+          "columns": {
+            "address": {
+              "label": "@l10n:numbers.column.address"
+            },
+            "kind": {
+              "label": "@l10n:numbers.column.kind"
+            },
+            "value": {
+              "label": "@l10n:numbers.column.value"
+            },
+            "formula": {
+              "label": "@l10n:numbers.column.formula"
+            },
+            "display": {
+              "label": "@l10n:numbers.column.display"
+            }
+          },
+          "itemsKey": "cells"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.cells",
+          "action": "cells",
+          "visibleWhen": "typing"
+        },
+        {
+          "type": "result",
+          "action": "cells",
+          "fields": [
+            "name",
+            "verified",
+            "sheet",
+            "table",
+            "range"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            },
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "range": {
+              "label": "@l10n:numbers.column.range"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "typing"
+        },
+        {
+          "type": "result",
+          "action": "cells",
+          "fields": [
+            "address",
+            "kind",
+            "value",
+            "formula",
+            "display"
+          ],
+          "columns": {
+            "address": {
+              "label": "@l10n:numbers.column.address"
+            },
+            "kind": {
+              "label": "@l10n:numbers.column.kind"
+            },
+            "value": {
+              "label": "@l10n:numbers.column.value"
+            },
+            "formula": {
+              "label": "@l10n:numbers.column.formula"
+            },
+            "display": {
+              "label": "@l10n:numbers.column.display"
+            }
+          },
+          "title": "@l10n:numbers.readback",
+          "itemsKey": "cells",
+          "visibleWhen": "typing"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.formula",
+          "action": "formula",
+          "visibleWhen": "calculate"
+        },
+        {
+          "type": "result",
+          "action": "formula",
+          "fields": [
+            "name",
+            "verified",
+            "sheet",
+            "table",
+            "range"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            },
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "range": {
+              "label": "@l10n:numbers.column.range"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "calculate"
+        },
+        {
+          "type": "result",
+          "action": "formula",
+          "fields": [
+            "address",
+            "kind",
+            "value",
+            "formula",
+            "display"
+          ],
+          "columns": {
+            "address": {
+              "label": "@l10n:numbers.column.address"
+            },
+            "kind": {
+              "label": "@l10n:numbers.column.kind"
+            },
+            "value": {
+              "label": "@l10n:numbers.column.value"
+            },
+            "formula": {
+              "label": "@l10n:numbers.column.formula"
+            },
+            "display": {
+              "label": "@l10n:numbers.column.display"
+            }
+          },
+          "title": "@l10n:numbers.readback",
+          "itemsKey": "cells",
+          "visibleWhen": "calculate"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.format",
+          "action": "format",
+          "visibleWhen": "style"
+        },
+        {
+          "type": "result",
+          "action": "format",
+          "fields": [
+            "name",
+            "verified",
+            "sheet",
+            "table",
+            "range"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            },
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "range": {
+              "label": "@l10n:numbers.column.range"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "style"
+        },
+        {
+          "type": "result",
+          "action": "format",
+          "fields": [
+            "address",
+            "kind",
+            "value",
+            "formula",
+            "display"
+          ],
+          "columns": {
+            "address": {
+              "label": "@l10n:numbers.column.address"
+            },
+            "kind": {
+              "label": "@l10n:numbers.column.kind"
+            },
+            "value": {
+              "label": "@l10n:numbers.column.value"
+            },
+            "formula": {
+              "label": "@l10n:numbers.column.formula"
+            },
+            "display": {
+              "label": "@l10n:numbers.column.display"
+            }
+          },
+          "title": "@l10n:numbers.readback",
+          "itemsKey": "cells",
+          "visibleWhen": "style"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.sort",
+          "action": "sort",
+          "visibleWhen": "order"
+        },
+        {
+          "type": "result",
+          "action": "sort",
+          "fields": [
+            "name",
+            "verified",
+            "sheet",
+            "table",
+            "range"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            },
+            "sheet": {
+              "label": "@l10n:numbers.column.sheet"
+            },
+            "table": {
+              "label": "@l10n:numbers.column.table"
+            },
+            "range": {
+              "label": "@l10n:numbers.column.range"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "order"
+        },
+        {
+          "type": "result",
+          "action": "sort",
+          "fields": [
+            "address",
+            "kind",
+            "value",
+            "formula",
+            "display"
+          ],
+          "columns": {
+            "address": {
+              "label": "@l10n:numbers.column.address"
+            },
+            "kind": {
+              "label": "@l10n:numbers.column.kind"
+            },
+            "value": {
+              "label": "@l10n:numbers.column.value"
+            },
+            "formula": {
+              "label": "@l10n:numbers.column.formula"
+            },
+            "display": {
+              "label": "@l10n:numbers.column.display"
+            }
+          },
+          "title": "@l10n:numbers.readback",
+          "itemsKey": "cells",
+          "visibleWhen": "order"
+        },
+        {
+          "type": "button",
+          "title": "@l10n:numbers.action.exportcsv",
+          "action": "exportcsv",
+          "visibleWhen": "csv"
+        },
+        {
+          "type": "result",
+          "action": "exportcsv",
+          "fields": [
+            "name",
+            "verified"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:numbers.column.name"
+            },
+            "verified": {
+              "label": "@l10n:numbers.column.verified"
+            }
+          },
+          "title": "@l10n:numbers.saved",
+          "visibleWhen": "csv"
+        }
+      ],
+      "visibleWhen": "showTables"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:numbers.group.recovery",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:numbers.note.recover"
+        }
+      ]
+    }
+  ]
+}
