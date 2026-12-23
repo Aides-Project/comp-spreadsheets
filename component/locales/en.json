@@ -1,6 +1,6 @@
 {
   "component.name": "Spreadsheets",
-  "component.description": "Create and edit Excel workbooks offline, filter typed ranges and chart monthly spending.",
+  "component.description": "Edit Excel workbooks offline or use Numbers on a selected Mac to inspect ranges, edit copies and export files.",
   "connector.spreadsheets.name": "Selected workbooks",
   "connector.metrics.name": "Selected numeric cell",
   "skill.analyze.name": "Analyze spreadsheets",
@@ -98,5 +98,7 @@
   "widget.empty": "Select one numeric cell on the host.",
   "widget.error": "Check the host and reselect the cell.",
   "widget.value": "Selected value",
-  "note.pending": "Pending means recalculation is required."
+  "note.pending": "Pending means recalculation is required.",
+  "connector.numbers.name": "Numbers on a Mac",
+  "skill.numbers.name": "Work with Numbers"
 }

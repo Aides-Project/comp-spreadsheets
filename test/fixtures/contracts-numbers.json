@@ -1,0 +1,1569 @@
+[
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "templates",
+    "input": {
+      "offset": 0
+    },
+    "output": {
+      "items": [
+        {
+          "id": "1.ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "name": "Budget, monthly"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "inspect",
+    "input": {},
+    "output": {
+      "version": "synthetic-v1",
+      "catalog": [
+        {
+          "sheet": "April",
+          "table": "Expenses",
+          "rows": 4,
+          "columns": 2,
+          "headerRows": 1,
+          "footerRows": 0,
+          "headerColumns": 0,
+          "filtered": false
+        },
+        {
+          "sheet": "May",
+          "table": "Expenses",
+          "rows": 4,
+          "columns": 2,
+          "headerRows": 1,
+          "footerRows": 0,
+          "headerColumns": 0,
+          "filtered": false
+        },
+        {
+          "sheet": "May",
+          "table": "Revenue",
+          "rows": 4,
+          "columns": 2,
+          "headerRows": 1,
+          "footerRows": 0,
+          "headerColumns": 0,
+          "filtered": false
+        }
+      ],
+      "sheets": [
+        {
+          "sheet": "April",
+          "tables": [
+            {
+              "table": "Expenses",
+              "rows": 4,
+              "columns": 2,
+              "headerRows": 1,
+              "footerRows": 0,
+              "headerColumns": 0,
+              "filtered": false
+            }
+          ]
+        },
+        {
+          "sheet": "May",
+          "tables": [
+            {
+              "table": "Expenses",
+              "rows": 4,
+              "columns": 2,
+              "headerRows": 1,
+              "footerRows": 0,
+              "headerColumns": 0,
+              "filtered": false
+            },
+            {
+              "table": "Revenue",
+              "rows": 4,
+              "columns": 2,
+              "headerRows": 1,
+              "footerRows": 0,
+              "headerColumns": 0,
+              "filtered": false
+            }
+          ]
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "inspect",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4"
+    },
+    "output": {
+      "version": "synthetic-v1",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "$123.46",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "2.25",
+          "display": "$2.25",
+          "formula": ""
+        },
+        {
+          "address": "B4",
+          "kind": "empty",
+          "value": "",
+          "display": "",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "inspect",
+    "input": {
+      "sheet": "April",
+      "table": "Expenses",
+      "range": "B2"
+    },
+    "output": {
+      "version": "synthetic-v1",
+      "sheet": "April",
+      "table": "Expenses",
+      "range": "B2",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "4.50",
+          "display": "4.50",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "inspect",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2"
+    },
+    "output": {
+      "version": "synthetic-v1",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "123.456789012345",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "inspect",
+    "input": {
+      "sheet": "May",
+      "table": "Revenue",
+      "range": "B2"
+    },
+    "output": {
+      "version": "synthetic-v1",
+      "sheet": "May",
+      "table": "Revenue",
+      "range": "B2",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "700",
+          "display": "700",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "create",
+    "input": {
+      "name": "Budget copy.numbers",
+      "template": ""
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "create",
+    "input": {
+      "name": "Budget copy.numbers",
+      "template": "1.ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "create",
+    "input": {
+      "name": "Budget copy.numbers"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "open",
+    "input": {
+      "version": "synthetic-v1"
+    },
+    "output": {
+      "opened": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "savecopy",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget.pdf",
+      "format": "pdf"
+    },
+    "output": {
+      "name": "Budget.pdf",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget.xlsx",
+      "format": "xlsx"
+    },
+    "output": {
+      "name": "Budget.xlsx",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget.csv",
+      "format": "csv",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4"
+    },
+    "output": {
+      "name": "Budget.csv",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sheet",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "select",
+      "sheet": "May"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sheet",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "add",
+      "title": "June"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sheet",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "rename",
+      "sheet": "May",
+      "title": "五月"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "table",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "add",
+      "sheet": "May",
+      "title": "Totals",
+      "rows": 3,
+      "columns": 2
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "table",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "rename",
+      "sheet": "May",
+      "table": "Expenses",
+      "title": "Spending"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "kind": "date",
+      "values": [
+        "2026-05-02T03:04:05Z"
+      ]
+    },
+    "output": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "date",
+          "value": "2026-05-02T03:04:05Z",
+          "display": "2026-05-02T03:04:05Z",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "kind": "text",
+      "values": [
+        "0007"
+      ]
+    },
+    "output": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "text",
+          "value": "0007",
+          "display": "0007",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "kind": "boolean",
+      "values": [
+        "true"
+      ]
+    },
+    "output": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "boolean",
+          "value": "true",
+          "display": "true",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "kind": "number",
+      "values": [
+        "123.456789012345"
+      ]
+    },
+    "output": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "123.456789012345",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "kind": "number",
+      "lines": "1.25\n2.25\n3.25"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "1.25",
+          "display": "1.25",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "2.25",
+          "display": "2.25",
+          "formula": ""
+        },
+        {
+          "address": "B4",
+          "kind": "number",
+          "value": "3.25",
+          "display": "3.25",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "formula",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "address": "B4",
+      "expression": "=SUM(B2:B3)"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B4",
+      "cells": [
+        {
+          "address": "B4",
+          "kind": "number",
+          "value": "125.706789012345",
+          "display": "$125.71",
+          "formula": "=SUM(B2:B3)"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "rows",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "before"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "rows",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "after"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "rows",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "remove"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "columns",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "before"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "columns",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "after"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "columns",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "remove"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sort",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "A2:B4",
+      "column": 2,
+      "ascending": true
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "A2:B4",
+      "cells": [
+        {
+          "address": "A2",
+          "kind": "text",
+          "value": "Train",
+          "display": "Train",
+          "formula": ""
+        },
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "2.25",
+          "display": "2.25",
+          "formula": ""
+        },
+        {
+          "address": "A3",
+          "kind": "text",
+          "value": "Food",
+          "display": "Food",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "12.5",
+          "display": "12.5",
+          "formula": ""
+        },
+        {
+          "address": "A4",
+          "kind": "text",
+          "value": "Rent",
+          "display": "Rent",
+          "formula": ""
+        },
+        {
+          "address": "B4",
+          "kind": "number",
+          "value": "100.0",
+          "display": "100.0",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "format",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "format": "currency"
+    },
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "$123.46",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "2.25",
+          "display": "$2.25",
+          "formula": ""
+        },
+        {
+          "address": "B4",
+          "kind": "empty",
+          "value": "",
+          "display": "",
+          "formula": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "templates",
+    "input": {
+      "offset": 0,
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "templates",
+    "input": {
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "inspect",
+    "input": {
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "inspect",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "create",
+    "input": {
+      "name": "Budget copy.numbers",
+      "template": "",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "create",
+    "input": {
+      "name": "Budget copy.numbers",
+      "template": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "open",
+    "input": {
+      "version": "synthetic-v1",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "open",
+    "input": {
+      "version": "synthetic-v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "savecopy",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "savecopy",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget.pdf",
+      "format": "pdf",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget.pdf",
+      "format": "pdf"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sheet",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "select",
+      "sheet": "May",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "sheet",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "select",
+      "sheet": "May"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "table",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "add",
+      "sheet": "May",
+      "title": "Totals",
+      "rows": 3,
+      "columns": 2,
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "table",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "mode": "add",
+      "sheet": "May",
+      "title": "Totals",
+      "rows": 3,
+      "columns": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "kind": "date",
+      "values": [
+        "2026-05-02T03:04:05Z"
+      ],
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2",
+      "kind": "date",
+      "values": [
+        "2026-05-02T03:04:05Z"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "formula",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "address": "B4",
+      "expression": "=SUM(B2:B3)",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "formula",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "address": "B4",
+      "expression": "=SUM(B2:B3)"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "rows",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "before",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "rows",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "before"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "columns",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "before",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "columns",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "index": 2,
+      "mode": "before"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sort",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "A2:B4",
+      "column": 2,
+      "ascending": true,
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "sort",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "A2:B4",
+      "column": 2,
+      "ascending": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "format",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "format": "currency",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "script",
+    "operation": "format",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "format": "currency"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "agent",
+    "operation": "open",
+    "input": {
+      "version": "synthetic-v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "widget",
+    "operation": "inspect",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "automation",
+    "operation": "create",
+    "input": {
+      "name": "Budget copy.numbers"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "templates",
+    "input": {
+      "offset": 1025
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "format": "html"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "kind": "formula",
+      "values": [
+        "=1+1"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "kind": "number",
+      "values": [
+        1
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "cells",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "kind": "text",
+      "values": [
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x",
+        "x"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "formula",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "name": "Budget copy.numbers",
+      "address": "B4",
+      "expression": "=SUM(B2:B3)"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "formula",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "address": "B4",
+      "expression": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "table",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "title": "July",
+      "rows": 0,
+      "columns": 5,
+      "mode": "add"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "rows",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "mode": "remove",
+      "index": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "sort",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "column": 1,
+      "ascending": "true"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "format",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "format": "macro"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "inspect",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4"
+    },
+    "expect": "deny",
+    "output": {
+      "version": "synthetic-v1",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B4",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "0"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "savecopy",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers"
+    },
+    "expect": "deny",
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": false
+    }
+  },
+  {
+    "connector": "numbers",
+    "caller": "view",
+    "operation": "export",
+    "input": {
+      "version": "synthetic-v1",
+      "name": "Budget copy.numbers",
+      "format": "pdf"
+    },
+    "expect": "deny",
+    "output": {
+      "name": "Budget copy.numbers",
+      "verified": true,
+      "path": "other"
+    }
+  }
+]

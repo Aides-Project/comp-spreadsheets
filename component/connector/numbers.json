@@ -1,0 +1,1741 @@
+{
+  "resources": [
+    {
+      "id": "apple",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "templates",
+      "name": "List Numbers templates on this Mac",
+      "aliases": [
+        "查看这台 Mac 的 Numbers 模板"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "read"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1024
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 20
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "inspect",
+      "name": "Inspect sheets and tables or one Numbers range",
+      "aliases": [
+        "检查工作表与表格或读取一个 Numbers 区域"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "read"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "description": "Omit all fields for the catalog or supply all three for cell data."
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "sheets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sheet": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "tables": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "table": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "rows": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 1000000
+                      },
+                      "columns": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 18278
+                      },
+                      "headerRows": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      "footerRows": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      "headerColumns": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      "filtered": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "table",
+                      "rows",
+                      "columns",
+                      "headerRows",
+                      "footerRows",
+                      "headerColumns",
+                      "filtered"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 256
+                }
+              },
+              "required": [
+                "sheet",
+                "tables"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 256
+          },
+          "catalog": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sheet": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "table": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "rows": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "columns": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18278
+                },
+                "headerRows": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "footerRows": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "headerColumns": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 5
+                },
+                "filtered": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "sheet",
+                "table",
+                "rows",
+                "columns",
+                "headerRows",
+                "footerRows",
+                "headerColumns",
+                "filtered"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 512
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 9
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "date",
+                    "boolean",
+                    "text",
+                    "empty"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "formula": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "value",
+                "formula",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a blank or template-based Numbers file",
+      "aliases": [
+        "新建空白或模板 Numbers 文稿"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "create",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "create"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "template": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 256,
+            "description": "Selected template ID or empty for blank."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "open",
+      "name": "Show a protected working copy in Numbers",
+      "aliases": [
+        "在 Numbers 中打开受控副本"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "execute"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "opened": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "opened"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "savecopy",
+      "name": "Save a new Numbers copy",
+      "aliases": [
+        "另存 Numbers 副本"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "create",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "create"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          }
+        },
+        "required": [
+          "version",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "export",
+      "name": "Export the whole workbook as XLSX or PDF, or selected cells as CSV",
+      "aliases": [
+        "把整个工作簿导出为 Excel 或 PDF，或把选区导出为 CSV"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "create",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "create"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "xlsx",
+              "csv",
+              "pdf"
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "format"
+        ],
+        "additionalProperties": false,
+        "description": "CSV requires sheet, table and range. Omit them for a whole workbook export."
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "sheet",
+      "name": "Add, rename or select a sheet in a copy",
+      "aliases": [
+        "在副本中添加、重命名或选择工作表"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "add",
+              "rename",
+              "select"
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "table",
+      "name": "Add or rename a table in a copy",
+      "aliases": [
+        "在副本中添加表格或重命名表格"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "add",
+              "rename"
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10000
+          },
+          "columns": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 1000
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "mode",
+          "sheet",
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "cells",
+      "name": "Write typed values to a range in a copy",
+      "aliases": [
+        "在副本选区写入同类型数值或文本"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "date",
+              "boolean"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "lines": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 524288
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "sheet",
+          "table",
+          "range",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "description": "Supply either values in row-major order or one value per line. Never convert text to formulas."
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 9
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "date",
+                    "boolean",
+                    "text",
+                    "empty"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "formula": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "value",
+                "formula",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "name",
+          "verified",
+          "sheet",
+          "table",
+          "range",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "formula",
+      "name": "Write and verify one formula in a copy",
+      "aliases": [
+        "在副本中写入并核对一个公式"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 9
+          },
+          "expression": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "Explicit formula using only literal cells inside the same range. Example =SUM(B2:B4) in B5."
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "sheet",
+          "table",
+          "range",
+          "address",
+          "expression"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 9
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "date",
+                    "boolean",
+                    "text",
+                    "empty"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "formula": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "value",
+                "formula",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "name",
+          "verified",
+          "sheet",
+          "table",
+          "range",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "rows",
+      "name": "Insert or remove one whole row in a copy",
+      "aliases": [
+        "在副本中插入或移除整行"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "before",
+              "after",
+              "remove"
+            ]
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999999
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "sheet",
+          "table",
+          "mode",
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "columns",
+      "name": "Insert or remove one whole column in a copy",
+      "aliases": [
+        "在副本中插入或移除整列"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "before",
+              "after",
+              "remove"
+            ]
+          },
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 18278
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "sheet",
+          "table",
+          "mode",
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "verified"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "sort",
+      "name": "Sort every data row of a table in a copy",
+      "aliases": [
+        "在副本中对整张表的数据行排序"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "column": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 18278
+          },
+          "ascending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "sheet",
+          "table",
+          "range",
+          "column",
+          "ascending"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 9
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "date",
+                    "boolean",
+                    "text",
+                    "empty"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "formula": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "value",
+                "formula",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "name",
+          "verified",
+          "sheet",
+          "table",
+          "range",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "format",
+      "name": "Format a range in a copy",
+      "aliases": [
+        "在副本中设置选区格式"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "effects": [
+        "read",
+        "update",
+        "execute"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "version": 1,
+        "profile": {
+          "id": "apple.numbers"
+        },
+        "action": "update"
+      },
+      "input": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "description": "Use the version from a fresh inspection of this binding."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "automatic",
+              "number",
+              "currency",
+              "text",
+              "percent",
+              "date",
+              "checkbox",
+              "scientific"
+            ]
+          }
+        },
+        "required": [
+          "version",
+          "name",
+          "sheet",
+          "table",
+          "range",
+          "format"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Unused leaf name with extension in the selected folder."
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "description": "Uppercase A1 or A1:C3, at most 128 cells."
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 9
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "number",
+                    "date",
+                    "boolean",
+                    "text",
+                    "empty"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "formula": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                },
+                "display": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 32768
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "value",
+                "formula",
+                "display"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "name",
+          "verified",
+          "sheet",
+          "table",
+          "range",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

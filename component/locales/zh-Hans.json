@@ -1,6 +1,6 @@
 {
   "component.name": "电子表格",
-  "component.description": "离线创建和编辑 Excel 工作簿，按类型查看和筛选单元格，用图表展示每月支出。",
+  "component.description": "离线编辑 Excel 工作簿，也可在所选 Mac 上用 Numbers 检查区域、编辑副本和导出文件。",
   "connector.spreadsheets.name": "已选工作簿",
   "connector.metrics.name": "已选数值单元格",
   "skill.analyze.name": "分析电子表格",
@@ -98,5 +98,7 @@
   "widget.empty": "请在主机上选择一个数值单元格。",
   "widget.error": "请检查主机并重新选择单元格。",
   "widget.value": "所选指标",
-  "note.pending": "pending 表示需要重算。"
+  "note.pending": "pending 表示需要重算。",
+  "connector.numbers.name": "Mac 上的 Numbers",
+  "skill.numbers.name": "使用 Numbers 处理表格"
 }

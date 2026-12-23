@@ -2,16 +2,18 @@
   "schemaVersion": 1,
   "id": "spreadsheets",
   "name": "Spreadsheets",
-  "version": "1.0.0",
-  "minAidesVersion": "0.8.0",
-  "description": "Create and edit Excel workbooks offline, filter typed ranges and chart monthly spending.",
+  "version": "1.1.0",
+  "minAidesVersion": "0.8.1",
+  "description": "Edit Excel workbooks offline or use Numbers on a selected Mac to inspect ranges, edit copies and export files.",
   "license": "MIT",
   "keywords": [
     "XLSX",
     "Excel",
     "spreadsheet",
     "工作簿",
-    "电子表格"
+    "电子表格",
+    "Numbers",
+    "CSV"
   ],
   "connectors": [
     {
@@ -23,6 +25,11 @@
       "id": "metrics",
       "name": "Selected numeric cell",
       "entry": "connector/metrics.json"
+    },
+    {
+      "id": "numbers",
+      "name": "Numbers on a Mac",
+      "entry": "connector/numbers.json"
     }
   ],
   "skills": [
@@ -42,6 +49,19 @@
         "按月分类汇总",
         "写公式",
         "生成图表"
+      ]
+    },
+    {
+      "id": "numbers",
+      "name": "Work with Numbers",
+      "entry": "skills/numbers/SKILL.md",
+      "requires": [
+        "connector:numbers"
+      ],
+      "aliases": [
+        "编辑 Numbers 工作簿",
+        "导出 Numbers 选区",
+        "核对 Numbers 公式"
       ]
     }
   ],
