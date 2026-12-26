@@ -1,6 +1,6 @@
 {
   "component.name": "Spreadsheets",
-  "component.description": "Edit Excel workbooks offline or use Numbers on a selected Mac to inspect ranges, edit copies and export files.",
+  "component.description": "Edit Excel workbooks offline, inspect Numbers on a Mac and review selected Google Sheets ranges with separate access.",
   "connector.spreadsheets.name": "Selected workbooks",
   "connector.metrics.name": "Selected numeric cell",
   "skill.analyze.name": "Analyze spreadsheets",
@@ -239,5 +239,19 @@
   "numbers.option.format.checkbox": "Checkbox",
   "numbers.option.format.scientific": "Scientific",
   "numbers.field.showTables": "Inspect or edit tables",
-  "numbers.templates": "Available templates"
+  "numbers.templates": "Available templates",
+  "gs.action.catalog": "List Google Sheets tabs",
+  "gs.action.read": "Read this range",
+  "gs.action.preview": "Compare proposed changes",
+  "gs.action.commit": "Apply values or formatting",
+  "gs.action.formula": "Confirm and enter formula",
+  "gs.action.create": "Create a blank Google spreadsheet",
+  "gs.action.open": "Check original and show link",
+  "gs.action.export": "Save a new Excel copy",
+  "gs.action.list": "Check the output folder",
+  "connector.googlesheets.name": "Google Sheets · manual",
+  "connector.googlesheets.resourceHint": "Use Google Picker to select one spreadsheet. To start without a file, enable only Create. Reopen settings to choose the new file.",
+  "connector.googlesheetsagent.name": "Google Sheets · local Chat",
+  "connector.googlesheetsagent.resourceHint": "Use Google Picker to select one spreadsheet with a separate approved Chat account connection. No manual fallback.",
+  "skill.sheets.name": "Review Google Sheets"
 }

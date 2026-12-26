@@ -1,0 +1,1426 @@
+[
+  {
+    "connector": "googlesheets",
+    "operation": "catalog",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "items": [
+        {
+          "sheetId": "0",
+          "sheet": "May",
+          "sheetType": "GRID"
+        },
+        {
+          "sheetId": "22",
+          "sheet": "May 2025",
+          "sheetType": "GRID"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "catalog",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "items": [
+        {
+          "sheetId": "0",
+          "sheet": "May",
+          "sheetType": "GRID"
+        },
+        {
+          "sheetId": "22",
+          "sheet": "May 2025",
+          "sheetType": "GRID"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "catalog",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "items": [
+        {
+          "sheetId": "0",
+          "sheet": "May",
+          "sheetType": "GRID"
+        },
+        {
+          "sheetId": "22",
+          "sheet": "May 2025",
+          "sheetType": "GRID"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "catalog",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "items": [
+        {
+          "sheetId": "0",
+          "sheet": "May",
+          "sheetType": "GRID"
+        },
+        {
+          "sheetId": "22",
+          "sheet": "May 2025",
+          "sheetType": "GRID"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "spreadsheetId": "Not_Picked"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "spreadsheetId": "Not_Picked"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": "=SUM(B2:B2)"
+        }
+      ],
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": "=SUM(B2:B2)"
+        }
+      ],
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": "=SUM(B2:B2)"
+        }
+      ],
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": false,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "blank",
+          "raw": "",
+          "calculated": "",
+          "display": "",
+          "formula": "",
+          "format": "",
+          "proposed": "=SUM(B2:B2)"
+        }
+      ],
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "append",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "append",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "formula",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "append"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "append",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "commit",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "append",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "formula",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "commit",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=001",
+      "mode": "append"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "text",
+          "raw": "=001",
+          "calculated": "=001",
+          "display": "=001",
+          "formula": "",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "formula",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "formula",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "formula",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "append",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "formula",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "formula",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "formula",
+    "caller": "view",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "formula",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "append",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheetsagent",
+    "operation": "formula",
+    "caller": "agent",
+    "input": {
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "draft": "=SUM(B2:B2)",
+      "mode": "formula"
+    },
+    "output": {
+      "file": "Picked_File",
+      "title": "Expenses",
+      "locale": "de_DE",
+      "zone": "Europe/Berlin",
+      "sheetId": "0",
+      "sheet": "May",
+      "range": "B2:B3",
+      "blocked": false,
+      "verified": true,
+      "items": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "raw": "1.25",
+          "calculated": "1.25",
+          "display": "1,25 €",
+          "formula": "",
+          "format": "0.00 €",
+          "proposed": ""
+        },
+        {
+          "address": "B3",
+          "kind": "formula",
+          "raw": "",
+          "calculated": "1.25",
+          "display": "1,25",
+          "formula": "=SUM(B2:B2)",
+          "format": "",
+          "proposed": ""
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "title": "April"
+    },
+    "output": {
+      "title": "April",
+      "id": "Another_File",
+      "verified": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "title": "April"
+    },
+    "output": {
+      "title": "April",
+      "id": "Another_File",
+      "verified": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "open",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "id": "Picked_File",
+      "link": "https://docs.google.com/spreadsheets/d/Picked_File/edit"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "open",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "id": "Picked_File",
+      "link": "https://docs.google.com/spreadsheets/d/Picked_File/edit"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 1,
+      "offset": 0
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "limit": 1,
+      "offset": 0
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "export",
+    "caller": "view",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "name": "Google-Sheets-fixture.xlsx",
+          "index": 0,
+          "status": "verified",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "googlesheets",
+    "operation": "export",
+    "caller": "agent",
+    "input": {
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "name": "Google-Sheets-fixture.xlsx",
+          "index": 0,
+          "status": "verified",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  }
+]

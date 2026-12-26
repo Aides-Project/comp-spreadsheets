@@ -1,6 +1,6 @@
 {
   "component.name": "电子表格",
-  "component.description": "离线编辑 Excel 工作簿，也可在所选 Mac 上用 Numbers 检查区域、编辑副本和导出文件。",
+  "component.description": "离线编辑 Excel 工作簿、在 Mac 上核对 Numbers，或通过独立授权审阅所选 Google 表格区域。",
   "connector.spreadsheets.name": "已选工作簿",
   "connector.metrics.name": "已选数值单元格",
   "skill.analyze.name": "分析电子表格",
@@ -239,5 +239,19 @@
   "numbers.option.format.checkbox": "复选框",
   "numbers.option.format.scientific": "科学记数",
   "numbers.field.showTables": "查看或编辑表格",
-  "numbers.templates": "可用模板"
+  "numbers.templates": "可用模板",
+  "gs.action.catalog": "列出 Google 表格工作表",
+  "gs.action.read": "读取选区",
+  "gs.action.preview": "对比修改前后",
+  "gs.action.commit": "提交值或格式",
+  "gs.action.formula": "另行确认并写入公式",
+  "gs.action.create": "新建空白 Google 表格",
+  "gs.action.open": "核对原件并显示链接",
+  "gs.action.export": "另存为 Excel 副本",
+  "gs.action.list": "核对输出目录",
+  "connector.googlesheets.name": "Google 表格 · 手动操作",
+  "connector.googlesheets.resourceHint": "在 Google 选择器选一个电子表格。无文件时可只启用新建，随后返回设置选择新文件。",
+  "connector.googlesheetsagent.name": "Google 表格 · 本地对话",
+  "connector.googlesheetsagent.resourceHint": "用单独获准的对话连接在 Google 选择器选一个电子表格。对话不可借用手动连接。",
+  "skill.sheets.name": "审阅 Google 表格"
 }

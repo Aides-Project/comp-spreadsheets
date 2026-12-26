@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "spreadsheets",
   "name": "Spreadsheets",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minAidesVersion": "0.8.3",
-  "description": "Edit Excel workbooks offline or use Numbers on a selected Mac to inspect ranges, edit copies and export files.",
+  "description": "Edit Excel workbooks offline, inspect Numbers on a Mac and review selected Google Sheets ranges with separate access.",
   "license": "MIT",
   "keywords": [
     "XLSX",
@@ -13,7 +13,8 @@
     "工作簿",
     "电子表格",
     "Numbers",
-    "CSV"
+    "CSV",
+    "Google Sheets"
   ],
   "connectors": [
     {
@@ -30,6 +31,16 @@
       "id": "numbers",
       "name": "Numbers on a Mac",
       "entry": "connector/numbers.json"
+    },
+    {
+      "id": "googlesheets",
+      "name": "Google Sheets · manual",
+      "entry": "connector/googlesheets.json"
+    },
+    {
+      "id": "googlesheetsagent",
+      "name": "Google Sheets · local Chat",
+      "entry": "connector/googlesheetsagent.json"
     }
   ],
   "skills": [
@@ -62,6 +73,23 @@
         "编辑 Numbers 工作簿",
         "导出 Numbers 选区",
         "核对 Numbers 公式"
+      ]
+    },
+    {
+      "id": "sheets",
+      "name": "Review Google Sheets",
+      "entry": "skills/sheets/SKILL.md",
+      "requires": [
+        "connector:googlesheetsagent"
+      ],
+      "aliases": [
+        "Google Sheets",
+        "核对 Google 表格",
+        "谷歌表格公式"
+      ],
+      "examples": [
+        "Compare the raw and displayed values in May!B3:B5 in my selected Google spreadsheet.",
+        "核对选中 Google 表格中五月工作表的 B3:B5，比较原始值与显示值。"
       ]
     }
   ],
