@@ -240,10 +240,9 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-Use Node.js 24.12 or later. The [workflow pins](.github/workflows/check.yml)
-stay unchanged until the ecosystem tools are approved. For local 1.3.0
-checks, point AIDES_COMPONENT_CLI at the reviewed development checkout with
-ecosystemServices 2 support. Run publication check from the repository root.
+Use the [pinned CLI](.github/workflows/check.yml) with ecosystemServices 2
+support for all checks. Run `node "$AIDES_COMPONENT_CLI" publication check`
+from the repository root.
 Preview views/sheets.json with test/fixtures/sheets-preview.json and
 views/sheetsfiles.json without a fixture. Check normal, empty, denied and
 error states in both languages, then verify the ZIP upgrade and rollback

@@ -36,7 +36,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，按英文 README 的命令执行检查。本地开发需使用支持该能力的已审工具，保留公共工作流锁定版本。依次执行 inspect、validate、locales、test、publication check、package 和 verify，并运行仓内测试。使用合成样本检查两种语言、正常、空白、拒绝和错误页面。在隔离宿主用归档验证升级、回退与卸载。
+使用 Node.js 24.12 或更新版本，按英文 README 的命令执行检查。使用[工作流固定的工具提交](.github/workflows/check.yml)验证生态服务 v2。依次执行 inspect、validate、locales、test、publication check、package 和 verify，并运行仓内测试。使用合成样本检查两种语言、正常、空白、拒绝和错误页面。在隔离宿主用归档验证升级、回退与卸载。
 
 ## 参与贡献 {#contributing}
 
