@@ -1,0 +1,160 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:gs.empty",
+  "errorState": "@l10n:gs.error",
+  "title": "@l10n:view.sheetsfiles.name",
+  "accessibility": "@l10n:view.sheetsfiles.name",
+  "state": {
+    "title": ""
+  },
+  "actions": [
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:gs.action.create",
+      "input": {
+        "title": "$state.title"
+      }
+    },
+    {
+      "id": "open",
+      "operation": "open",
+      "name": "@l10n:gs.action.open",
+      "input": {}
+    },
+    {
+      "id": "list",
+      "operation": "list",
+      "name": "@l10n:gs.action.list",
+      "input": {
+        "limit": 1,
+        "offset": 0
+      }
+    },
+    {
+      "id": "export",
+      "operation": "export",
+      "name": "@l10n:gs.action.export",
+      "input": {
+        "directory": "$result.directory"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:gs.source"
+    },
+    {
+      "type": "form",
+      "title": "@l10n:gs.new",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:gs.pick"
+        },
+        {
+          "type": "input",
+          "id": "title",
+          "title": "@l10n:gs.field.title"
+        },
+        {
+          "type": "button",
+          "action": "create",
+          "title": "@l10n:gs.action.create"
+        },
+        {
+          "type": "result",
+          "action": "create",
+          "title": "@l10n:gs.action.create",
+          "fields": [
+            "id",
+            "title",
+            "verified"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:gs.col.id"
+            },
+            "title": {
+              "label": "@l10n:gs.col.title"
+            },
+            "verified": {
+              "label": "@l10n:gs.col.verified"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "title": "@l10n:gs.original",
+      "children": [
+        {
+          "type": "button",
+          "action": "open",
+          "title": "@l10n:gs.action.open"
+        },
+        {
+          "type": "result",
+          "action": "open",
+          "title": "@l10n:gs.action.open",
+          "fields": [
+            "id",
+            "link"
+          ],
+          "columns": {
+            "id": {
+              "label": "@l10n:gs.col.id"
+            },
+            "link": {
+              "label": "@l10n:gs.col.link"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "title": "@l10n:gs.copy",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:gs.save"
+        },
+        {
+          "type": "button",
+          "action": "list",
+          "title": "@l10n:gs.action.list"
+        },
+        {
+          "type": "button",
+          "action": "export",
+          "title": "@l10n:gs.action.export"
+        },
+        {
+          "type": "result",
+          "action": "export",
+          "title": "@l10n:gs.action.export",
+          "fields": [
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:gs.col.name"
+            },
+            "status": {
+              "label": "@l10n:gs.col.status"
+            },
+            "digest": {
+              "label": "@l10n:gs.col.digest"
+            }
+          },
+          "itemsKey": "items"
+        }
+      ]
+    }
+  ]
+}

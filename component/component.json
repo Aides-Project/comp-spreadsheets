@@ -109,6 +109,22 @@
       "requires": [
         "connector:numbers"
       ]
+    },
+    {
+      "id": "sheets",
+      "name": "Google Sheets",
+      "entry": "views/sheets.json",
+      "requires": [
+        "connector:googlesheets"
+      ]
+    },
+    {
+      "id": "sheetsfiles",
+      "name": "Google Sheets files",
+      "entry": "views/sheetsfiles.json",
+      "requires": [
+        "connector:googlesheets"
+      ]
     }
   ],
   "widgets": [
