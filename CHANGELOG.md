@@ -10,6 +10,13 @@ Planned for 1.1.0.
 - Browse templates, inspect tables and exact ranges, save new copies and verify typed changes, formulas, row order and formatting. Export reviewed cells as CSV or an entire workbook as Excel or PDF.
 - Require an explicit target and approval. Changed drafts invalidate the review. Uncertain writes need reconciliation before retrying.
 
+## 1.2.0
+
+### Added
+
+- Preview approved Excel and Numbers inspections in read-only chat tables. Check the exact sheet and range, calculation status in Excel, and raw and displayed values in Numbers.
+- Distinguish samples from complete sheets in English and Simplified Chinese. Saving changes still requires separate review.
+
 ## 1.0.0
 
 ### Added

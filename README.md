@@ -31,6 +31,21 @@ a separate connection to a Mac and leave the Excel workflow unchanged.
    local model. To track one value instead, bind **Workbook metric** to
    **Selected numeric cell** separately and choose the workbook, sheet and cell.
 
+## Chat previews (in development for 1.2.0)
+
+After an approved inspection, Chat can show a read-only table on the
+requesting device. Excel shows the selected sheet, range, returned cell
+addresses, types, calculation states and values. Numbers distinguishes a
+sheet and table list from a range inspection. Check the sheet and table
+before comparing raw and displayed values.
+
+A sample or filtered page may omit rows. Never use it as a total for a
+whole sheet. Formulas stay in the review view. Expanding a card does not
+run formulas, reopen Numbers or request more cells. To save changes, use
+the separately authorized review flow. A matching view binding is required
+to open the source. Expired or revoked results require a fresh inspection
+with permission.
+
 ## Examples
 
 ### Find food expenses
@@ -95,6 +110,9 @@ also cover dates and sort order.
   Numbers connector needs Numbers installed on a Mac with an active, unlocked
   desktop and Automation permission for Aides. If that Mac is offline or locked,
   restore the session and resolve any dialogs there.
+- The 1.2.0 preview requires Aides 0.8.3 or later with chat summary
+  support. Both connections keep their existing grants. The metric Widget
+  remains separate.
 
 ### Excel limits
 
@@ -163,6 +181,17 @@ node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
+
+For the 1.2.0 development build, use a reviewed local revision of the
+shared tools that supports chat summaries. The existing workflow revision
+predates this format.
+
+Use [synthetic range receipts](test/fixtures/contracts-chat.json) to check
+calculated, pending and empty cells. In an isolated chat, approve a filtered
+Excel read and a Numbers inspection separately. Check both languages, a
+narrow window, keyboard navigation and light and dark appearances. After
+revocation or expiry, reopen the chat and verify that no values appear
+and no inspection runs.
 
 Check the archive, binding, refusal paths and removal in a disposable workspace. Keep workflow pins aligned. Production requires the official signed catalog and release approval. A debug ZIP does not imply publication.
 

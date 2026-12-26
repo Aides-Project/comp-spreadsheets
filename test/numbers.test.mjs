@@ -6,7 +6,7 @@ import connector from '../component/connector/numbers.json' with {type:'json'}
 import cases from './fixtures/contracts-numbers.json' with {type:'json'}
 
 test('Numbers has a separate grant and no implicit calls, external tools or inherited Excel access',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.1')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
   assert.deepEqual(manifest.skills.find(s=>s.id==='numbers').requires,['connector:numbers'])
   assert.deepEqual(manifest.skills.find(s=>s.id==='analyze').requires,['connector:spreadsheets'])
   assert.deepEqual(connector.resources,[{id:'apple',type:'resource'}])

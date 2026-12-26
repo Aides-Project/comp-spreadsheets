@@ -4,6 +4,25 @@
   "accessibility": "@l10n:numbers.access",
   "emptyState": "@l10n:numbers.empty",
   "errorState": "@l10n:numbers.error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "numbers",
+      "operation": "inspect",
+      "layout": "table",
+      "fields": [
+        "sheet",
+        "table",
+        "range",
+        "cells.address",
+        "cells.kind",
+        "cells.value",
+        "cells.display",
+        "catalog.sheet",
+        "catalog.table"
+      ]
+    }
+  ],
   "state": {
     "newName": "Budget.numbers",
     "templateOffset": 0,
@@ -267,6 +286,10 @@
     }
   ],
   "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:numbers.credit"
+    },
     {
       "type": "binding",
       "title": "@l10n:numbers.source"

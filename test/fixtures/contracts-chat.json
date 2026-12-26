@@ -1,0 +1,305 @@
+[
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "Calc",
+        "range": "A1:A5"
+      }
+    },
+    "output": {
+      "result": {
+        "sheets": [
+          "Calc"
+        ],
+        "sheet": "Calc",
+        "range": "A1:A5",
+        "protected": false,
+        "pending": 1,
+        "changes": [],
+        "cells": [
+          {
+            "address": "A1",
+            "type": "number",
+            "value": "2",
+            "format": "General",
+            "formula": "",
+            "status": "literal"
+          },
+          {
+            "address": "A2",
+            "type": "number",
+            "value": "3",
+            "format": "General",
+            "formula": "",
+            "status": "literal"
+          },
+          {
+            "address": "A3",
+            "type": "number",
+            "value": "5",
+            "format": "General",
+            "formula": "SUM(A1:A2)",
+            "status": "calculated"
+          },
+          {
+            "address": "A4",
+            "type": "number",
+            "value": "",
+            "format": "General",
+            "formula": "AVERAGE(A1:A2)",
+            "status": "pending"
+          },
+          {
+            "address": "A5",
+            "type": "text",
+            "value": "=1+1",
+            "format": "General",
+            "formula": "",
+            "status": "literal"
+          }
+        ]
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "Calc",
+        "range": "B1:B3"
+      }
+    },
+    "output": {
+      "result": {
+        "sheets": [
+          "Calc"
+        ],
+        "sheet": "Calc",
+        "range": "B1:B3",
+        "protected": false,
+        "pending": 1,
+        "changes": [],
+        "cells": []
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "Calc",
+        "range": "A1:A5"
+      }
+    },
+    "output": {
+      "result": {
+        "sheets": [
+          "Calc"
+        ],
+        "sheet": "Calc",
+        "range": "A1:A5",
+        "protected": false,
+        "pending": 1,
+        "changes": [],
+        "cells": [
+          {
+            "address": "A1",
+            "type": "number",
+            "value": "2",
+            "format": "General",
+            "formula": "",
+            "status": "literal",
+            "url": "https://example.invalid"
+          }
+        ]
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "spreadsheets",
+    "operation": "inspect",
+    "caller": "widget",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params": {
+        "sheet": "Calc",
+        "range": "A1:A5"
+      }
+    },
+    "output": {
+      "result": {
+        "sheets": [
+          "Calc"
+        ],
+        "sheet": "Calc",
+        "range": "A1:A5",
+        "protected": false,
+        "pending": 1,
+        "changes": [],
+        "cells": []
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {},
+    "output": {
+      "version": "synthetic",
+      "catalog": [
+        {
+          "sheet": "May",
+          "table": "Expenses",
+          "rows": 3,
+          "columns": 2,
+          "headerRows": 1,
+          "headerColumns": 0,
+          "footerRows": 0,
+          "filtered": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B3"
+    },
+    "output": {
+      "version": "synthetic",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B3",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "$123.46",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "246.91357802469",
+          "display": "$246.91",
+          "formula": "=B2*2"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "C2"
+    },
+    "output": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "C2",
+      "version": "synthetic",
+      "cells": [
+        {
+          "address": "C2",
+          "kind": "empty",
+          "formula": "",
+          "display": "",
+          "value": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "numbers",
+    "operation": "inspect",
+    "caller": "agent",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B3"
+    },
+    "output": {
+      "version": "synthetic",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B3",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "$123.46",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "246.91357802469",
+          "display": "$246.91",
+          "formula": "=B2*2"
+        }
+      ],
+      "path": "/unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "numbers",
+    "operation": "inspect",
+    "caller": "automation",
+    "input": {
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B3"
+    },
+    "output": {
+      "version": "synthetic",
+      "sheet": "May",
+      "table": "Expenses",
+      "range": "B2:B3",
+      "cells": [
+        {
+          "address": "B2",
+          "kind": "number",
+          "value": "123.456789012345",
+          "display": "$123.46",
+          "formula": ""
+        },
+        {
+          "address": "B3",
+          "kind": "number",
+          "value": "246.91357802469",
+          "display": "$246.91",
+          "formula": "=B2*2"
+        }
+      ]
+    },
+    "expect": "deny"
+  }
+]

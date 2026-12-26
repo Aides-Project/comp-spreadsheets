@@ -4,6 +4,22 @@
   "accessibility": "@l10n:view.grid.access",
   "emptyState": "@l10n:grid.empty",
   "errorState": "@l10n:grid.error",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "spreadsheets",
+      "operation": "inspect",
+      "layout": "table",
+      "fields": [
+        "result.sheet",
+        "result.range",
+        "result.cells.address",
+        "result.cells.type",
+        "result.cells.status",
+        "result.cells.value"
+      ]
+    }
+  ],
   "state": {
     "handle": "",
     "name": "Copy.xlsx",
@@ -371,6 +387,10 @@
     }
   ],
   "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:grid.credit"
+    },
     {
       "type": "picker",
       "id": "handle",

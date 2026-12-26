@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "spreadsheets",
   "name": "Spreadsheets",
-  "version": "1.1.0",
-  "minAidesVersion": "0.8.1",
+  "version": "1.2.0",
+  "minAidesVersion": "0.8.3",
   "description": "Edit Excel workbooks offline or use Numbers on a selected Mac to inspect ranges, edit copies and export files.",
   "license": "MIT",
   "keywords": [

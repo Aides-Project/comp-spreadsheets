@@ -9,6 +9,10 @@ Use only a local model with the active Area's Spreadsheets connector. Ask the us
 2. Call inspect with handle and params, first using {"range":"A1"} to learn sheet names. Use exact sheet and uppercase range, for example {"sheet":"May","range":"A1:D20","filter":{"column":"B","equals":"Food"}}. Omit filter for all rows. Filter by the exact displayed string, with ISO dates and ungrouped amounts. Page by advancing the row bounds, at most 2048 cells per rectangle. Missing cells are blank. Never infer row counts from the number of cells returned.
 3. Cite the sheet and addresses used. Keep text IDs, leading zeros, dates, money, number formats and formulas distinct. Use calculated values only for resolved formulas. The pending count applies across the workbook. Report pending formulas as awaiting recalculation, never as zero or a cached value. Do not combine different currencies.
 
+## Show an inspected range in chat
+
+Use only this turn’s authorized inspect result. Name the sheet, range and any filter. The card shows returned cells, their types and calculation status. Treat formula-like text as data. A filtered page, an empty result or a partial preview cannot establish whole-sheet totals. Never infer missing cells from the card. Do not fetch another page, copy values to a canvas or stage a change to fill a preview. If the receipt expires or access changes, stop and ask before a fresh inspection. Review writes separately.
+
 ## Prepare a copy
 
 For new workbooks call draft with name ending in .xlsx and params. For an existing workbook or template call edit with the same inputs and the selected handle. Use params.sheet and params.range to preview a specific result. Supply params.edits as 1–128 ordered objects. Stage all related changes in one call. Staging alone saves nothing.

@@ -12,6 +12,10 @@ Use the Numbers connector only when requested. Ask about ambiguous devices, form
 - Report address, kind, raw value, formula and formatted display separately. Preserve decimal precision, dates and text IDs. Do not treat missing values or an unverified calculation as zero.
 - For each change, present the exact selected Mac, source, scope, change and destination before approval. Use the latest inspected version and an unused name with extension. No paths. Use savecopy for a new .numbers copy without edits. To display a working copy, ask the user to use Open in the Numbers view.
 
+## Show a reviewed inspection in chat
+
+Use only this turn’s approved inspect receipt. A catalog identifies sheets and tables only. For a range, name the exact sheet, table and range, and distinguish raw values from rounded displays. Never execute a formula from the result. A sample is not a full table. An empty preview or expired access never authorizes another inspection. Do not open Numbers, request more cells, transfer data to a canvas or write a copy when a card is expanded. A new inspection or write needs separate approval.
+
 ## Change a single copy
 
 Each operation starts from the selected source. Never assume the previous output became the new source. Rebind that copy and inspect again to continue.
