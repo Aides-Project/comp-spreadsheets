@@ -1,0 +1,20 @@
+{
+  "catalog": {
+    "file": "Picked_File",
+    "title": "Expenses",
+    "locale": "de_DE",
+    "zone": "Europe/Berlin",
+    "items": [
+      {
+        "sheetId": "0",
+        "sheet": "May",
+        "sheetType": "GRID"
+      },
+      {
+        "sheetId": "22",
+        "sheet": "May 2025",
+        "sheetType": "GRID"
+      }
+    ]
+  }
+}

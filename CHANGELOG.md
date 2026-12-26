@@ -10,6 +10,17 @@ Planned for 1.1.0.
 - Browse templates, inspect tables and exact ranges, save new copies and verify typed changes, formulas, row order and formatting. Export reviewed cells as CSV or an entire workbook as Excel or PDF.
 - Require an explicit target and approval. Changed drafts invalidate the review. Uncertain writes need reconciliation before retrying.
 
+## 1.3.0
+
+### Added
+
+- Compare typed values, displayed results and formulas in one selected Google spreadsheet. Review literal edits, an appended text row, formatting and separately confirmed formulas. Open a checked original, create a blank workbook or save a separate whole-workbook Excel copy.
+- Isolate manual Google access from an optional local Chat connection. Both require reviewed provider configuration.
+
+### Upgrade
+
+- Requires Aides 0.8.3 with ecosystemServices 2. Keep existing Excel, Numbers and Widget bindings. Connect Google separately. Use a fresh preview after conflicts and check the original after an uncertain result.
+
 ## 1.2.0
 
 ### Added

@@ -1,0 +1,1083 @@
+{
+  "connections": [
+    {
+      "id": "googlesheets",
+      "origin": "https://sheets.googleapis.com"
+    }
+  ],
+  "resources": [
+    {
+      "id": "service",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "catalog",
+      "name": "List Google Sheets tabs",
+      "aliases": [
+        "列出 Google 表格工作表"
+      ],
+      "description": "Check the selected spreadsheet ID, locale, time zone and tab names and IDs.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sheetId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "sheet": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "sheetType": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sheetId",
+                "sheet",
+                "sheetType"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "file",
+          "title",
+          "locale",
+          "zone",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "read",
+      "name": "Read this range",
+      "aliases": [
+        "读取选区"
+      ],
+      "description": "Read at most 100 cells from one grid by stable sheet ID, exact name and uppercase A1 range. Separate literals, formulas, effective values and display.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          }
+        },
+        "required": [
+          "sheetId",
+          "sheet",
+          "range"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "raw": {
+                  "type": "string"
+                },
+                "calculated": {
+                  "type": "string"
+                },
+                "display": {
+                  "type": "string"
+                },
+                "formula": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "proposed": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "raw",
+                "calculated",
+                "display",
+                "formula",
+                "format",
+                "proposed"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "file",
+          "title",
+          "locale",
+          "zone",
+          "sheetId",
+          "sheet",
+          "range",
+          "blocked",
+          "verified",
+          "cells"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Compare proposed changes",
+      "aliases": [
+        "对比修改前后"
+      ],
+      "description": "Review the selected cells with proposed text, numbers, a final appended row, formatting or a bounded formula. No changes are submitted.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "append",
+              "format",
+              "formula"
+            ]
+          },
+          "draft": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "sheetId",
+          "sheet",
+          "range",
+          "mode",
+          "draft"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "raw": {
+                  "type": "string"
+                },
+                "calculated": {
+                  "type": "string"
+                },
+                "display": {
+                  "type": "string"
+                },
+                "formula": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "proposed": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "raw",
+                "calculated",
+                "display",
+                "formula",
+                "format",
+                "proposed"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "file",
+          "title",
+          "locale",
+          "zone",
+          "sheetId",
+          "sheet",
+          "range",
+          "blocked",
+          "verified",
+          "cells",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "commit",
+      "name": "Apply values or formatting",
+      "aliases": [
+        "提交值或格式"
+      ],
+      "description": "After approval, recheck and update only the reviewed cells in the original. Includes literal appends. No formula evaluation. Concurrent edits remain possible. Verify by reading back.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "append",
+              "format"
+            ]
+          },
+          "draft": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "sheetId",
+          "sheet",
+          "range",
+          "mode",
+          "draft",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "raw": {
+                  "type": "string"
+                },
+                "calculated": {
+                  "type": "string"
+                },
+                "display": {
+                  "type": "string"
+                },
+                "formula": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "proposed": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "raw",
+                "calculated",
+                "display",
+                "formula",
+                "format",
+                "proposed"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "file",
+          "title",
+          "locale",
+          "zone",
+          "sheetId",
+          "sheet",
+          "range",
+          "blocked",
+          "verified",
+          "cells"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "formula",
+      "name": "Confirm and enter formula",
+      "aliases": [
+        "另行确认并写入公式"
+      ],
+      "description": "Recheck the preview and insert one approved aggregate in the final cell of a single column. Changes the original. Recalculation affects dependent cells. Verify by reading back.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "formula"
+            ]
+          },
+          "draft": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "sheetId",
+          "sheet",
+          "range",
+          "mode",
+          "draft",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "sheetId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "sheet": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "range": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 23
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          },
+          "cells": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "address": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "raw": {
+                  "type": "string"
+                },
+                "calculated": {
+                  "type": "string"
+                },
+                "display": {
+                  "type": "string"
+                },
+                "formula": {
+                  "type": "string"
+                },
+                "format": {
+                  "type": "string"
+                },
+                "proposed": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "address",
+                "kind",
+                "raw",
+                "calculated",
+                "display",
+                "formula",
+                "format",
+                "proposed"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 100
+          }
+        },
+        "required": [
+          "file",
+          "title",
+          "locale",
+          "zone",
+          "sheetId",
+          "sheet",
+          "range",
+          "blocked",
+          "verified",
+          "cells"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "name": "Check original and show link",
+      "aliases": [
+        "核对原件并显示链接"
+      ],
+      "description": "Read the selected spreadsheet metadata. Opening the verified Google Sheets link requires a separate click.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "link": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "link"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Create a blank Google spreadsheet",
+      "aliases": [
+        "新建空白 Google 表格"
+      ],
+      "description": "Create a new file in the authorized account and check its title. Bind separately using Picker.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "verified"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "export",
+      "name": "Save a new Excel copy",
+      "aliases": [
+        "另存为 Excel 副本"
+      ],
+      "description": "Export the entire selected Google spreadsheet as a new XLSX file in the approved output folder. Includes hidden sheets.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "directory"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "receipt",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "googlesheets",
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "googlesheets"
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": "Resolve output folder",
+      "aliases": [
+        "确认输出目录"
+      ],
+      "description": "Use the output directory selected for this binding.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged",
+                    "directory"
+                  ]
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "service"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      }
+    }
+  ]
+}

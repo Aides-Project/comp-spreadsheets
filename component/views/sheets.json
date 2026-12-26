@@ -1,0 +1,498 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:gs.empty",
+  "errorState": "@l10n:gs.error",
+  "title": "@l10n:view.sheets.name",
+  "accessibility": "@l10n:view.sheets.name",
+  "state": {
+    "range": "A1:B5",
+    "mode": "text",
+    "draft": ""
+  },
+  "dataSources": [
+    {
+      "id": "catalog",
+      "operation": "catalog",
+      "name": "@l10n:gs.action.catalog",
+      "input": {}
+    }
+  ],
+  "actions": [
+    {
+      "id": "read",
+      "operation": "read",
+      "name": "@l10n:gs.action.read",
+      "input": {
+        "sheet": "$row.sheet",
+        "sheetId": "$row.sheetId",
+        "range": "$state.range"
+      }
+    },
+    {
+      "id": "preview",
+      "operation": "preview",
+      "name": "@l10n:gs.action.preview",
+      "input": {
+        "sheet": "$row.sheet",
+        "sheetId": "$row.sheetId",
+        "range": "$state.range",
+        "mode": "$state.mode",
+        "draft": "$state.draft"
+      }
+    },
+    {
+      "id": "commit",
+      "operation": "commit",
+      "name": "@l10n:gs.action.commit",
+      "input": {
+        "sheet": "$row.sheet",
+        "sheetId": "$row.sheetId",
+        "range": "$state.range",
+        "mode": "$state.mode",
+        "draft": "$state.draft",
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "formula",
+      "operation": "formula",
+      "name": "@l10n:gs.action.formula",
+      "input": {
+        "sheet": "$row.sheet",
+        "sheetId": "$row.sheetId",
+        "range": "$state.range",
+        "mode": "$state.mode",
+        "draft": "$state.draft",
+        "version": "$result.version"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:gs.source"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:gs.intro"
+    },
+    {
+      "type": "text",
+      "source": "catalog",
+      "fields": [
+        "title"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:gs.col.title"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "catalog",
+      "fields": [
+        "file"
+      ],
+      "columns": {
+        "file": {
+          "label": "@l10n:gs.col.file"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "catalog",
+      "fields": [
+        "locale"
+      ],
+      "columns": {
+        "locale": {
+          "label": "@l10n:gs.col.locale"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "catalog",
+      "fields": [
+        "zone"
+      ],
+      "columns": {
+        "zone": {
+          "label": "@l10n:gs.col.zone"
+        }
+      }
+    },
+    {
+      "type": "table",
+      "source": "catalog",
+      "title": "@l10n:gs.tabs",
+      "fields": [
+        "sheet",
+        "sheetId",
+        "sheetType"
+      ],
+      "columns": {
+        "sheet": {
+          "label": "@l10n:gs.col.sheet"
+        },
+        "sheetId": {
+          "label": "@l10n:gs.col.sheetId"
+        },
+        "sheetType": {
+          "label": "@l10n:gs.col.sheetType"
+        }
+      },
+      "children": [
+        {
+          "type": "input",
+          "id": "range",
+          "title": "@l10n:gs.field.range"
+        },
+        {
+          "type": "button",
+          "action": "read",
+          "title": "@l10n:gs.action.read"
+        },
+        {
+          "type": "result",
+          "action": "read",
+          "title": "@l10n:gs.action.read",
+          "fields": [
+            "title",
+            "sheet",
+            "sheetId",
+            "range",
+            "blocked"
+          ],
+          "columns": {
+            "title": {
+              "label": "@l10n:gs.col.title"
+            },
+            "sheet": {
+              "label": "@l10n:gs.col.sheet"
+            },
+            "sheetId": {
+              "label": "@l10n:gs.col.sheetId"
+            },
+            "range": {
+              "label": "@l10n:gs.col.range"
+            },
+            "blocked": {
+              "label": "@l10n:gs.col.blocked"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "read",
+          "title": "@l10n:gs.action.read",
+          "fields": [
+            "address",
+            "kind",
+            "raw",
+            "display",
+            "formula",
+            "calculated",
+            "format"
+          ],
+          "columns": {
+            "address": {
+              "label": "@l10n:gs.col.address"
+            },
+            "kind": {
+              "label": "@l10n:gs.col.kind"
+            },
+            "raw": {
+              "label": "@l10n:gs.col.raw"
+            },
+            "display": {
+              "label": "@l10n:gs.col.display"
+            },
+            "formula": {
+              "label": "@l10n:gs.col.formula"
+            },
+            "calculated": {
+              "label": "@l10n:gs.col.calculated"
+            },
+            "format": {
+              "label": "@l10n:gs.col.format"
+            }
+          },
+          "itemsKey": "cells"
+        },
+        {
+          "type": "group",
+          "title": "@l10n:gs.draftTitle",
+          "children": [
+            {
+              "type": "picker",
+              "id": "mode",
+              "title": "@l10n:gs.field.mode",
+              "options": [
+                "text",
+                "number",
+                "append",
+                "format",
+                "formula"
+              ],
+              "optionLabels": [
+                "@l10n:gs.mode.text",
+                "@l10n:gs.mode.number",
+                "@l10n:gs.mode.append",
+                "@l10n:gs.mode.format",
+                "@l10n:gs.mode.formula"
+              ]
+            },
+            {
+              "type": "text",
+              "text": "@l10n:gs.draftHint"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:gs.formulaHint"
+            },
+            {
+              "type": "multiline",
+              "id": "draft",
+              "title": "@l10n:gs.field.draft"
+            },
+            {
+              "type": "button",
+              "action": "preview",
+              "title": "@l10n:gs.action.preview"
+            },
+            {
+              "type": "result",
+              "action": "preview",
+              "title": "@l10n:gs.action.preview",
+              "fields": [
+                "title",
+                "sheet",
+                "sheetId",
+                "range",
+                "blocked"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:gs.col.title"
+                },
+                "sheet": {
+                  "label": "@l10n:gs.col.sheet"
+                },
+                "sheetId": {
+                  "label": "@l10n:gs.col.sheetId"
+                },
+                "range": {
+                  "label": "@l10n:gs.col.range"
+                },
+                "blocked": {
+                  "label": "@l10n:gs.col.blocked"
+                }
+              }
+            },
+            {
+              "type": "result",
+              "action": "preview",
+              "title": "@l10n:gs.action.preview",
+              "fields": [
+                "address",
+                "kind",
+                "raw",
+                "display",
+                "formula",
+                "calculated",
+                "format",
+                "proposed"
+              ],
+              "columns": {
+                "address": {
+                  "label": "@l10n:gs.col.address"
+                },
+                "kind": {
+                  "label": "@l10n:gs.col.kind"
+                },
+                "raw": {
+                  "label": "@l10n:gs.col.raw"
+                },
+                "display": {
+                  "label": "@l10n:gs.col.display"
+                },
+                "formula": {
+                  "label": "@l10n:gs.col.formula"
+                },
+                "calculated": {
+                  "label": "@l10n:gs.col.calculated"
+                },
+                "format": {
+                  "label": "@l10n:gs.col.format"
+                },
+                "proposed": {
+                  "label": "@l10n:gs.col.proposed"
+                }
+              },
+              "itemsKey": "cells"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:gs.risk"
+            },
+            {
+              "type": "button",
+              "action": "commit",
+              "title": "@l10n:gs.action.commit"
+            },
+            {
+              "type": "result",
+              "action": "commit",
+              "title": "@l10n:gs.action.commit",
+              "fields": [
+                "title",
+                "sheet",
+                "sheetId",
+                "range",
+                "blocked",
+                "verified"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:gs.col.title"
+                },
+                "sheet": {
+                  "label": "@l10n:gs.col.sheet"
+                },
+                "sheetId": {
+                  "label": "@l10n:gs.col.sheetId"
+                },
+                "range": {
+                  "label": "@l10n:gs.col.range"
+                },
+                "blocked": {
+                  "label": "@l10n:gs.col.blocked"
+                },
+                "verified": {
+                  "label": "@l10n:gs.col.verified"
+                }
+              }
+            },
+            {
+              "type": "result",
+              "action": "commit",
+              "title": "@l10n:gs.action.commit",
+              "fields": [
+                "address",
+                "kind",
+                "raw",
+                "display",
+                "formula",
+                "calculated",
+                "format"
+              ],
+              "columns": {
+                "address": {
+                  "label": "@l10n:gs.col.address"
+                },
+                "kind": {
+                  "label": "@l10n:gs.col.kind"
+                },
+                "raw": {
+                  "label": "@l10n:gs.col.raw"
+                },
+                "display": {
+                  "label": "@l10n:gs.col.display"
+                },
+                "formula": {
+                  "label": "@l10n:gs.col.formula"
+                },
+                "calculated": {
+                  "label": "@l10n:gs.col.calculated"
+                },
+                "format": {
+                  "label": "@l10n:gs.col.format"
+                }
+              },
+              "itemsKey": "cells"
+            },
+            {
+              "type": "button",
+              "action": "formula",
+              "title": "@l10n:gs.action.formula"
+            },
+            {
+              "type": "result",
+              "action": "formula",
+              "title": "@l10n:gs.action.formula",
+              "fields": [
+                "title",
+                "sheet",
+                "sheetId",
+                "range",
+                "blocked",
+                "verified"
+              ],
+              "columns": {
+                "title": {
+                  "label": "@l10n:gs.col.title"
+                },
+                "sheet": {
+                  "label": "@l10n:gs.col.sheet"
+                },
+                "sheetId": {
+                  "label": "@l10n:gs.col.sheetId"
+                },
+                "range": {
+                  "label": "@l10n:gs.col.range"
+                },
+                "blocked": {
+                  "label": "@l10n:gs.col.blocked"
+                },
+                "verified": {
+                  "label": "@l10n:gs.col.verified"
+                }
+              }
+            },
+            {
+              "type": "result",
+              "action": "formula",
+              "title": "@l10n:gs.action.formula",
+              "fields": [
+                "address",
+                "kind",
+                "raw",
+                "display",
+                "formula",
+                "calculated",
+                "format"
+              ],
+              "columns": {
+                "address": {
+                  "label": "@l10n:gs.col.address"
+                },
+                "kind": {
+                  "label": "@l10n:gs.col.kind"
+                },
+                "raw": {
+                  "label": "@l10n:gs.col.raw"
+                },
+                "display": {
+                  "label": "@l10n:gs.col.display"
+                },
+                "formula": {
+                  "label": "@l10n:gs.col.formula"
+                },
+                "calculated": {
+                  "label": "@l10n:gs.col.calculated"
+                },
+                "format": {
+                  "label": "@l10n:gs.col.format"
+                }
+              },
+              "itemsKey": "cells"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
