@@ -6,8 +6,7 @@ Use Spreadsheets to check a budget, clean up rows or chart monthly expenses in
 an Excel workbook. The signed 1.0.0 package works with local `.xlsx` files.
 Review the changes in Aides before saving a copy.
 
-The optional Numbers view and Skill are in development for 1.1.0. They use
-a separate connection to a Mac and leave the Excel workflow unchanged.
+The development package adds separate sources for Numbers on a Mac and Google Sheets. The Google features require reviewed clients and are unavailable until those approvals are in place. Local Excel work stays offline.
 
 ## Features
 
@@ -16,7 +15,11 @@ a separate connection to a Mac and leave the Excel workflow unchanged.
 - Create sheets, append rows, trim text, sort full rows and stage typed edits.
   The preview shows workbook structure and values.
 - Group spending by month and category and create a column chart.
-- Show one numeric cell and its calculation status in a read-only Widget.
+- Show one numeric Excel cell and its calculation status in a read-only Widget.
+- Review changes to a selected Google spreadsheet. Compare original, calculated
+  and displayed values, append a text row, write typed values or apply a format
+  across a range. Formulas require a separate action. Create a blank cloud
+  workbook, open the verified original or save a new Excel copy.
 
 ## Getting started
 
@@ -31,7 +34,17 @@ a separate connection to a Mac and leave the Excel workflow unchanged.
    local model. To track one value instead, bind **Workbook metric** to
    **Selected numeric cell** separately and choose the workbook, sheet and cell.
 
-## Chat previews (in development for 1.2.0)
+### Select a Google spreadsheet
+
+In Area settings, choose **Google Sheets · manual** and sign in with the
+intended account. Use Google Picker to grant access to one spreadsheet.
+Open **Google Sheets** and select a grid by name and tab ID. Refresh to check
+the latest names. Use **Google Sheets files** for the original link and copies.
+To start without a file, enable only creation and enter a new title. Choose
+the created file separately, then enable the desired operations. Neither
+creation nor account switching changes an existing selection automatically.
+
+### Chat previews
 
 After an approved inspection, Chat can show a read-only table on the
 requesting device. Excel shows the selected sheet, range, returned cell
@@ -47,6 +60,28 @@ to open the source. Expired or revoked results require a fresh inspection
 with permission.
 
 ## Examples
+
+### Compare Google Sheets values and edit a range
+
+Select May and read B2:B5. If B2 displays a rounded or localized amount,
+check its literal and effective values. Dates may be serial numbers. Select
+**Literal text** to preserve identifiers such as 0007 or text beginning with
+an equals sign. To edit numbers, enter one plain decimal per line in row
+order, with a period and at most 15 digits per number. Select **Compare
+proposed changes**, check each address, then approve the change. Use a new
+preview after any change, submission or five-minute expiry.
+
+- To append to A4:C5, check that row 4 has data and row 5 is blank. Enter
+  three lines for A5 through C5 in **Append text row** mode. No rows shift.
+- For a single column of numeric literals B2:B4 and a total in B5, select
+  B2:B5 and enter =SUM(B2:B4) in **Formula** mode. Compare and use the
+  separate formula confirmation. Other supported functions are MIN, MAX,
+  COUNT and AVERAGE. A checked formula is distinct from its calculated result.
+- To format the selected rectangle, enter bold, regular, decimal, date or
+  percent in **Format range** mode. Number formats do not convert text.
+- In eligible local Chat, ask “Compare the raw and displayed values in
+  May!B2:B5 in my selected Google spreadsheet.” If a new approval or the
+  official tool is unavailable, continue independently in the native view.
 
 ### Find food expenses
 
@@ -114,6 +149,14 @@ also cover dates and sort order.
   support. Both connections keep their existing grants. The metric Widget
   remains separate.
 
+- Version 1.3.0 needs Aides 0.8.3 or later with ecosystemServices 2.
+  Older hosts must keep the compatible package. Google access requires an
+  online account, administrator permission where applicable, approved Google
+  projects and quota. Organization plans and provider fees may apply. Check
+  [Google usage tiers](https://developers.google.com/workspace/guides/quota-usage-tiers).
+  Read at most 100 cells per request, up to 128 sheets in the catalog.
+  Use smaller ranges for long text. Protected and merged ranges are read-only.
+
 ### Excel limits
 
 A batch can contain up to 128 edits. Keep long IDs as text and numbers within
@@ -155,6 +198,21 @@ synchronization is separate.
   access. Approve each operation on the selected Mac, including inspections.
   Check the destination and export scope before approving a write.
 
+- Google sign-in requests identity and per-file access (openid and drive.file).
+  Manual actions use Sheets REST and selected-file metadata. Only grant storage
+  and a separate output folder when exporting. This saves the **entire**
+  spreadsheet, including hidden tabs, as a new XLSX file, up to 10 MB.
+  Check charts, formulas and precision. Aides does not overwrite the original
+  when exporting. Explicit edits change the shared original and can notify
+  collaborators. The host rechecks the target before writing and verifies
+  the result, but there is no atomic revision lock. Refresh after a conflict.
+- The Google Sheets Skill needs its own reviewed agent project, Picker selection, local
+  model approval and pinned [Sheets MCP tools](https://developers.google.com/workspace/sheets/api/reference/mcp).
+  It cannot borrow manual permissions, export, create or use cloud inference.
+  No automatic sync, indexing or Google Widget access. Disconnect each source
+  in workspace accounts and remove access in Google account settings. Remote
+  originals and previously saved copies remain. Remove unwanted copies manually.
+
 Reselect changed files and inspect them again after a conflict. Choose a
 fresh name if a file already exists. If a write is uncertain, check its
 receipt in Activity and the destination before trying again. Never retry
@@ -182,7 +240,14 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support.
+Use Node.js 24.12 or later. The [workflow pins](.github/workflows/check.yml)
+stay unchanged until the ecosystem tools are approved. For local 1.3.0
+checks, point AIDES_COMPONENT_CLI at the reviewed development checkout with
+ecosystemServices 2 support. Run publication check from the repository root.
+Preview views/sheets.json with test/fixtures/sheets-preview.json and
+views/sheetsfiles.json without a fixture. Check normal, empty, denied and
+error states in both languages, then verify the ZIP upgrade and rollback
+in an isolated host. Preserve disabled operations, bindings and local files.
 
 Use [synthetic range receipts](test/fixtures/contracts-chat.json) to check
 calculated, pending and empty cells. In an isolated chat, approve a filtered
