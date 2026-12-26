@@ -182,9 +182,7 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-For the 1.2.0 development build, use a reviewed local revision of the
-shared tools that supports chat summaries. The existing workflow revision
-predates this format.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support.
 
 Use [synthetic range receipts](test/fixtures/contracts-chat.json) to check
 calculated, pending and empty cells. In an isolated chat, approve a filtered
